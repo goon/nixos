@@ -6,7 +6,7 @@
 }:
 lib.module config "nvf" false {
   homeManager = {
-    imports = [ inputs.nvf.homeManagerModules.default ];
+    imports = [ inputs.nvf.homeModules.default ];
     programs.nvf = {
       enable = true;
       defaultEditor = true;
