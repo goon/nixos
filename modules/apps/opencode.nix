@@ -5,46 +5,33 @@
   ...
 }:
 lib.module config "opencode" false {
-  homeManager = { lib, ... }: {
-    home.packages = [
-      pkgs.opencode
-      pkgs.rtk
-      pkgs.snip
-      pkgs.mcp-nixos
-      (pkgs.callPackage ../../pkgs/openchamber.nix { })
-    ];
-    xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
-      "$schema" = "https://opencode.ai/config.json";
-      snapshot = false;
-      plugin = [
-        "@dietrichgebert/ponytail"
-        "@tarquinen/opencode-dcp"
-        "opencode-snip"
-        "opencode-caveman"
+  homeManager = _: {
+    programs.opencode = {
+      enable = true;
+      extraPackages = [
+        pkgs.snip
+        pkgs.mcp-nixos
       ];
-      default_agent = "plan";
-      mcp = {
-        nixos = {
-          type = "local";
-          command = [ "${pkgs.mcp-nixos}/bin/mcp-nixos" ];
-          enabled = true;
-        };
-        sequential-thinking = {
-          type = "local";
-          command = [ "${pkgs.mcp-server-sequential-thinking}/bin/mcp-server-sequential-thinking" ];
-          enabled = true;
-        };
-        memory = {
-          type = "local";
-          command = [ "${pkgs.mcp-server-memory}/bin/mcp-server-memory" ];
-          enabled = true;
+      validateFiles.config = true;
+      settings = {
+        snapshots = false;
+        plugins = [
+          "@dietrichgebert/ponytail"
+          "opencode-snip@3.0.0"
+        ];
+        default_agent = "plan";
+        mcp.servers = {
+          nixos = {
+            type = "local";
+            command = [ "${pkgs.mcp-nixos}/bin/mcp-nixos" ];
+          };
         };
       };
     };
 
-    home.activation.rtkOpencode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      export RTK_TELEMETRY_DISABLED=1
-      ${pkgs.rtk}/bin/rtk init -g --opencode --auto-patch
-    '';
+    home.packages = [
+      pkgs.opencode-desktop
+      (pkgs.callPackage ../../pkgs/openchamber.nix { })
+    ];
   };
 }
