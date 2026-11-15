@@ -8,11 +8,11 @@
 
 let
   pname = "openchamber";
-  version = "2.1.0";
+  version = "2.7.2";
 
   src = fetchurl {
     url = "https://github.com/openchamber/openchamber/releases/download/v${version}/OpenChamber-${version}-linux-x86_64.AppImage";
-    hash = "sha256-q08g/HwXzLy+cgz8u7q9C1ksGdjn6+BmPXyz+RiggvI=";
+    hash = "sha256-agbPfTqMUo2+k9DM0+yU+qVLcDFYxzMpxuE8u+JS7zw=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
@@ -33,8 +33,8 @@ appimageTools.wrapType2 {
       --replace-fail 'Exec=AppRun --no-sandbox %U' \
       'Exec=openchamber --no-sandbox %U'
 
-    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/scalable/openchamber.svg \
-      $out/share/icons/hicolor/scalable/apps/openchamber.svg
+    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/512x512/apps/openchamber.png \
+      $out/share/icons/hicolor/512x512/apps/openchamber.png
 
     install -Dm644 ${appimageContents}/LICENSE.electron.txt \
       $out/share/licenses/openchamber/LICENSE.electron.txt
