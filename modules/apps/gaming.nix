@@ -13,8 +13,11 @@ lib.module config "gaming" false {
 
     nixpkgs.overlays = [ inputs.millennium.overlays.default ];
 
+    hardware.xone.enable = true;
+
     environment.systemPackages = with pkgs; [
       mangohud
+      dualsensectl
     ];
 
     programs = {
