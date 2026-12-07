@@ -32,11 +32,11 @@ let
 in
 pkgs.stdenv.mkDerivation {
   pname = "harbor";
-  version = "1.0.3-1";
+  version = "1.0.4-1";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/Thunderhawkk/harbor-linux/releases/download/beta-v1.0.3/Harbor_1.0.3-1_amd64.deb";
-    hash = "sha256-Ks7K8VteQk4Mcaw/A2Xn44IbM+YlXP/QQoSJaiZti4g=";
+    url = "https://github.com/Thunderhawkk/harbor-linux/releases/download/beta-v1.0.4/Harbor_1.0.4-1_amd64.deb";
+    hash = "sha256-uuImDvKZJcZIWTmUoiO1hvAmKCCyV5OiOtyBQj0Klwo=";
   };
 
   nativeBuildInputs = with pkgs; [
@@ -69,7 +69,7 @@ pkgs.stdenv.mkDerivation {
 
   meta = {
     description = "Harbor - community continuation of the Harbor Stremio client";
-    homepage = "https://github.com/Harborofficial/Harbor";
+    homepage = "https://github.com/HarborCommunity/Harbor";
     license = lib.licenses.mit;
     mainProgram = "harbor";
     platforms = [ "x86_64-linux" ];
