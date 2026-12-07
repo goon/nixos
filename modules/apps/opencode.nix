@@ -28,9 +28,5 @@ lib.module config "opencode" false {
         };
       };
     };
-
-    home.packages = [
-      (pkgs.callPackage ../../pkgs/openchamber.nix { })
-    ];
   };
 }
