@@ -11,7 +11,6 @@
   module.wooting = true;
 
   module.zed = true;
-  module.easyeffects = true;
   module.firefox = true;
   module.flatpak = true;
   module.gaming = true;
@@ -24,6 +23,7 @@
   module.nvf = true;
   module.obsidian = true;
   module.opencode = true;
+  module.herdr = true;
   module.craft = true;
   module.spicetify = true;
   module.sonora = true;
