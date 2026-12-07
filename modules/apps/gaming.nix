@@ -18,6 +18,7 @@ lib.module config "gaming" false {
     environment.systemPackages = with pkgs; [
       mangohud
       dualsensectl
+      epic-games-launcher
     ];
 
     programs = {
