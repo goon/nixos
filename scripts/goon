@@ -104,10 +104,6 @@ get_host() {
   printf '%s\n' "$host"
 }
 
-module_graph_json() {
-  nix eval --json .#nixosConfigurations."$1".config.system.build.moduleGraph
-}
-
 print_category_group() {
   local category="$1"
   local always="$2"
@@ -160,10 +156,10 @@ cmd_modules() {
     return 0
   fi
 
-  local graph enabled_list all_modules
-  graph="$(module_graph_json "$host")" || exit 1
-  enabled_list="$(jq -r '.modules | to_entries[] | select(.value.enabled) | .key' <<<"$graph")"
-  all_modules="$(jq -r '.modules | keys[]' <<<"$graph")"
+  local modules enabled_list all_modules
+  modules="$(nix eval --json .#nixosConfigurations."$host".config.module)" || exit 1
+  enabled_list="$(jq -r 'to_entries[] | select(.value) | .key' <<<"$modules")"
+  all_modules="$(jq -r 'keys[]' <<<"$modules")"
 
   echo ""
   info "Modules on $host"
@@ -193,88 +189,6 @@ cmd_modules() {
   if [ -n "$current_category" ]; then
     print_category_group "$current_category" "$always_names" "$on_names" "$off_names"
   fi
-}
-
-cmd_why() {
-  local host_arg="" json=0 module=""
-  while [ $# -gt 0 ]; do
-    case "$1" in
-      --json) json=1 ;;
-      -h | --help)
-        echo "Usage: goon why <module> [host] [--json]"
-        return 0
-        ;;
-      -*)
-        error "Unknown option: $1"
-        ;;
-      *)
-        if [ -z "$module" ]; then
-          module="$1"
-        elif [ -z "$host_arg" ]; then
-          host_arg="$1"
-        else
-          error "Too many arguments. Usage: goon why <module> [host] [--json]"
-        fi
-        ;;
-    esac
-    shift
-  done
-
-  [ -n "$module" ] || error "Usage: goon why <module> [host] [--json]"
-
-  local host
-  host="$(get_host "$host_arg")" || exit 1
-
-  local graph module_info
-  graph="$(module_graph_json "$host")" || exit 1
-  module_info="$(jq -c --arg m "$module" '.modules[$m]' <<<"$graph")"
-
-  if [ "$module_info" = "null" ]; then
-    if discover_modules_raw | awk '{print $2}' | grep -Fqx -- "$module"; then
-      info "Module '$module' is a plain module: imported unconditionally, no toggle."
-      return 0
-    fi
-    error "Unknown module '$module' on $host"
-  fi
-
-  if [ "$json" -eq 1 ]; then
-    printf '%s\n' "$module_info"
-    return 0
-  fi
-
-  local enabled default file enabled_by disabled_by dependencies
-  enabled="$(jq -r '.enabled' <<<"$module_info")"
-  default="$(jq -r '.default' <<<"$module_info")"
-  file="$(jq -r '.declarations[0] // empty | sub(".*/modules/"; "modules/") | sub(".*/hosts/"; "hosts/")' <<<"$module_info")"
-  enabled_by="$(jq -r '.enabledBy | join(", ")' <<<"$module_info")"
-  disabled_by="$(jq -r '[.definitions[] | select(.value == false) | .caller] | unique | join(", ")' <<<"$module_info")"
-  dependencies="$(jq -r '.dependencies | join(", ")' <<<"$module_info")"
-
-  local default_label=off
-  [ "$default" = "true" ] && default_label=on
-
-  echo ""
-  if [ "$enabled" = "true" ]; then
-    echo -e "  ${GR}$module${NC}: on"
-    if [ -n "$enabled_by" ]; then
-      echo "    enabled by: $enabled_by"
-    elif [ "$default" = "true" ]; then
-      echo "    enabled by: default"
-    else
-      echo "    enabled by: (no matching definition)"
-    fi
-  else
-    echo -e "  ${YE}$module${NC}: off"
-    if [ -n "$disabled_by" ]; then
-      echo "    disabled by: $disabled_by"
-    else
-      echo "    disabled by: default"
-    fi
-  fi
-  echo "    default: $default_label"
-  [ -n "$file" ] && echo "    file: $file"
-  [ -n "$dependencies" ] && echo "    dependencies: $dependencies"
-  echo ""
 }
 
 cmd_hosts() {
@@ -442,74 +356,13 @@ cmd_shell() {
   exec nix shell --inputs-from "$REPO" "${pkgs[@]}"
 }
 
-cmd_tree() {
-  local host_arg="" json=0
-
-  while [ $# -gt 0 ]; do
-    case "$1" in
-      --json) json=1 ;;
-      -h | --help)
-        echo "Usage: goon tree [host] [--json]"
-        return 0
-        ;;
-      -*)
-        error "Unknown option: $1"
-        ;;
-      *)
-        [ -z "$host_arg" ] || error "Too many arguments. Usage: goon tree [host] [--json]"
-        host_arg="$1"
-        ;;
-    esac
-    shift
-  done
-
-  local host
-  host="$(get_host "$host_arg")" || exit 1
-
-  if [ "$json" -eq 1 ]; then
-    nix eval --json .#nixosConfigurations."$host".config.system.build.tree
-    return 0
-  fi
-
-  info "Visualizing DAG tree for $host..."
-  nix eval .#nixosConfigurations."$host".config.system.build.tree --json | nix run --inputs-from "$REPO" nixpkgs#python3 -- -c '
-import sys, json
-
-BLUE = "\033[0;34m"
-GREEN = "\033[0;32m"
-RESET = "\033[0m"
-
-def print_tree(d, prefix=""):
-    items = list(d.items())
-    for i, (k, v) in enumerate(items):
-        is_last = (i == len(items) - 1)
-        connector = "└── " if is_last else "├── "
-        has_children = isinstance(v, dict) and v
-        color = BLUE if has_children else RESET
-        print(f"{prefix}{connector}{color}{k}{RESET}")
-        if has_children:
-            extension = "    " if is_last else "│   "
-            print_tree(v, prefix + extension)
-
-try:
-    data = json.load(sys.stdin)
-    host = sys.argv[1] if len(sys.argv) > 1 else ""
-    print(f"{GREEN}[host: {host}]{RESET}")
-    print_tree(data)
-except Exception as e:
-    print(f"Error parsing tree: {e}", file=sys.stderr)
-    sys.exit(1)
-' "$host"
-}
-
 cmd_module() {
   local verb="${1:-list}"
   shift 2>/dev/null || true
   case "$verb" in
     list) cmd_modules "$@" ;;
-    why) cmd_why "$@" ;;
     -h | --help) cmd_help ;;
-    *) error "Unknown module subcommand: $verb. Valid: list, why" ;;
+    *) error "Unknown module subcommand: $verb. Valid: list" ;;
   esac
 }
 
@@ -536,8 +389,6 @@ cmd_help() {
   echo ""
   echo -e "${YE}Modules${NC}"
   echo -e "  ${GR}modules${NC} ${YE}[host] [--json]${NC}       list enabled/disabled modules"
-  echo -e "  ${GR}why${NC} ${YE}<module> [host] [--json]${NC} explain a module's state"
-  echo -e "  ${GR}tree${NC} ${YE}[host] [--json]${NC}       visualize the module DAG"
   echo -e "  ${GR}module list${NC} ${YE}[host]${NC}          alias for goon modules"
   echo ""
   echo -e "${YE}Hosts${NC}"
@@ -572,8 +423,6 @@ case "$cmd" in
   shell) cmd_shell "$@" ;;
   module) cmd_module "$@" ;;
   modules) cmd_modules "$@" ;;
-  why) cmd_why "$@" ;;
-  tree) cmd_tree "$@" ;;
   hosts) cmd_hosts "$@" ;;
   diff) cmd_diff "$@" ;;
   doctor) cmd_doctor ;;

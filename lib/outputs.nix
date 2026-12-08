@@ -18,7 +18,6 @@
       tree = import ./recursive.nix ../modules;
 
       baseModules = [
-        ./tree.nix
         ({ config, ... }: {
           home-manager.extraSpecialArgs = {
             inherit inputs;
