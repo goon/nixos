@@ -1,38 +1,56 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
+let
+  greeterConfig = pkgs.writeText "sddm-greeter.lua" ''
+    hl.monitor({
+        output = "DP-3",
+        mode = "3440x1440@160",
+        position = "0x0",
+        scale = 1,
+    })
+
+    hl.config({
+        input = {
+            kb_layout = "gb",
+        },
+        misc = {
+            disable_hyprland_logo = true,
+            disable_splash_rendering = true,
+            force_default_wallpaper = 0,
+        },
+        animations = {
+            enabled = false,
+        },
+        ecosystem = {
+            no_update_news = true,
+        },
+    })
+  '';
+in
 lib.module config "greeter" false {
   config = {
-    security.pam.services.ly.enableGnomeKeyring = true;
-    services.displayManager.ly = {
+    security.pam.services.sddm.enableGnomeKeyring = true;
+
+    services.displayManager.sddm = {
       enable = true;
+      wayland.enable = true;
+      theme = "${pkgs.callPackage ../../pkgs/orbital.nix { }}/share/sddm/themes/orbital";
+      extraPackages = with pkgs.kdePackages; [
+        qt5compat
+        qtmultimedia
+      ];
       settings = {
-        animate = true;
-        animation = "colormix";
-        bg = 0;
-        fg = 7;
+        Wayland.CompositorCommand = "${lib.getExe' config.programs.hyprland.package "start-hyprland"} -- --config ${greeterConfig}";
+        General.GreeterEnvironment = "PATH=/run/current-system/sw/bin,XCURSOR_PATH=${pkgs.bibata-cursors}/share/icons";
+        Theme = {
+          CursorTheme = "Bibata-Modern-Ice";
+          CursorSize = 28;
+        };
       };
     };
-
-    console.colors = [
-      "11111b" # 00: Base
-      "f38ba8" # 01: Red
-      "a6e3a1" # 02: Green
-      "f9e2af" # 03: Yellow
-      "89b4fa" # 04: Blue
-      "f5c2e7" # 05: Pink
-      "94e2d5" # 06: Teal
-      "bac2de" # 07: Subtext1
-      "313244" # 08: Surface
-      "f38ba8" # 09: Red
-      "a6e3a1" # 10: Green
-      "f9e2af" # 11: Yellow
-      "89b4fa" # 12: Blue
-      "f5c2e7" # 13: Pink
-      "94e2d5" # 14: Teal
-      "a6adc8" # 15: Subtext0
-    ];
   };
 }
