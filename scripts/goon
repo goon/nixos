@@ -1,0 +1,581 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# --- Colors & Logging ---
+RE='\033[0;31m'
+GR='\033[0;32m'
+YE='\033[0;33m'
+BL='\033[0;34m'
+NC='\033[0m'
+
+info() { echo -e "${BL}[INFO]${NC} $1"; }
+success() { echo -e "${GR}[SUCCESS]${NC} $1"; }
+warn() { echo -e "${YE}[WARN]${NC} $1" >&2; }
+error() { echo -e "${RE}[ERROR]${NC} $1" >&2; exit 1; }
+
+# --- Paths ---
+GOON_DIR="$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" && pwd)"
+export GOON_DIR
+
+if [ -f "$GOON_DIR/../goon.repo" ]; then
+  REPO="$(cat "$GOON_DIR/../goon.repo")"
+  [ -f "$REPO/flake.nix" ] || error "goon.repo points to '$REPO', which has no flake.nix"
+else
+  _dir="$GOON_DIR"
+  while [ ! -f "$_dir/flake.nix" ]; do
+    _dir="$(dirname "$_dir")"
+    [ "$_dir" = "/" ] && error "Could not find flake.nix from $GOON_DIR"
+  done
+  REPO="$_dir"
+fi
+
+MODULES_DIR="$REPO/modules"
+HOSTS_DIR="$REPO/hosts"
+
+export REPO MODULES_DIR HOSTS_DIR
+cd "$REPO"
+
+# --- Library ---
+discover_category() {
+  local category="$1" dir="$2" entry name
+  for entry in "$dir"/*; do
+    [ -e "$entry" ] || continue
+    name="$(basename "$entry")"
+    case "$name" in _* | .*) continue ;; esac
+    if [ -d "$entry" ]; then
+      if [ -f "$entry/default.nix" ]; then
+        if [ -f "$entry/.git" ]; then continue; fi
+        printf '%s %s\n' "$category" "$name"
+      else
+        discover_category "$category" "$entry"
+      fi
+    elif [ -f "$entry" ] && [[ "$name" == *.nix ]] && [ "$name" != "default.nix" ]; then
+      printf '%s %s\n' "$category" "${name%.nix}"
+    fi
+  done
+}
+
+discover_modules() {
+  local category_dir category
+  for category_dir in "$MODULES_DIR"/*/; do
+    [ -d "$category_dir" ] || continue
+    category="$(basename "$category_dir")"
+    case "$category" in _* | .*) continue ;; esac
+    discover_category "$category" "$category_dir"
+  done
+}
+
+discover_modules_raw() {
+  discover_modules | sort -k1,1 -k2,2
+}
+
+discover_hosts() {
+  local dir name
+  for dir in "$HOSTS_DIR"/*/; do
+    [ -d "$dir" ] || continue
+    name="$(basename "$dir")"
+    case "$name" in _* | .*) continue ;; esac
+    [ -f "$dir/default.nix" ] || continue
+    echo "$name"
+  done
+}
+
+hosts_csv() {
+  discover_hosts | paste -sd ',' - | sed 's/,/, /g'
+}
+
+host_dashboard_exists() {
+  [ -f "$HOSTS_DIR/$1/default.nix" ]
+}
+
+get_host() {
+  local requested="${1:-}" host=""
+  if [ -z "$requested" ]; then
+    host="$(hostname -s 2>/dev/null || true)"
+    if [ -z "$host" ] || ! host_dashboard_exists "$host"; then
+      error "Could not determine hostname or host has no dashboard. Available hosts: $(hosts_csv)"
+    fi
+  else
+    if ! host_dashboard_exists "$requested"; then
+      error "Host '$requested' not found. Available hosts: $(hosts_csv)"
+    fi
+    host="$requested"
+  fi
+  printf '%s\n' "$host"
+}
+
+module_graph_json() {
+  nix eval --json .#nixosConfigurations."$1".config.system.build.moduleGraph
+}
+
+print_category_group() {
+  local category="$1"
+  local always="$2"
+  local on="$3"
+  local off="$4"
+
+  always="${always%, }"
+  on="${on%, }"
+  off="${off%, }"
+
+  echo "  $category:"
+  if [ -n "$always" ]; then
+    echo -e "    ${BL}[always]${NC} $always"
+  fi
+  if [ -n "$on" ]; then
+    echo -e "    ${GR}[on]${NC}  $on"
+  fi
+  if [ -n "$off" ]; then
+    echo -e "    ${YE}[off]${NC} $off"
+  fi
+  echo ""
+}
+
+# --- Commands ---
+cmd_modules() {
+  local host_arg="" json=0
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --json) json=1 ;;
+      -h | --help)
+        echo "Usage: goon modules [host] [--json]"
+        return 0
+        ;;
+      -*)
+        error "Unknown option: $1"
+        ;;
+      *)
+        [ -z "$host_arg" ] || error "Too many arguments. Usage: goon modules [host] [--json]"
+        host_arg="$1"
+        ;;
+    esac
+    shift
+  done
+
+  local host
+  host="$(get_host "$host_arg")" || exit 1
+
+  if [ "$json" -eq 1 ]; then
+    nix eval --json .#nixosConfigurations."$host".config.module
+    return 0
+  fi
+
+  local graph enabled_list all_modules
+  graph="$(module_graph_json "$host")" || exit 1
+  enabled_list="$(jq -r '.modules | to_entries[] | select(.value.enabled) | .key' <<<"$graph")"
+  all_modules="$(jq -r '.modules | keys[]' <<<"$graph")"
+
+  echo ""
+  info "Modules on $host"
+  echo ""
+
+  local current_category="" on_names="" off_names="" always_names=""
+  while IFS=' ' read -r category name; do
+    if [ "$category" != "$current_category" ]; then
+      if [ -n "$current_category" ]; then
+        print_category_group "$current_category" "$always_names" "$on_names" "$off_names"
+      fi
+      current_category="$category"
+      on_names=""
+      off_names=""
+      always_names=""
+    fi
+
+    if ! grep -Fqx -- "$name" <<<"$all_modules"; then
+      always_names="${always_names}${name}, "
+    elif grep -Fqx -- "$name" <<<"$enabled_list"; then
+      on_names="${on_names}${name}, "
+    else
+      off_names="${off_names}${name}, "
+    fi
+  done < <(discover_modules_raw)
+
+  if [ -n "$current_category" ]; then
+    print_category_group "$current_category" "$always_names" "$on_names" "$off_names"
+  fi
+}
+
+cmd_why() {
+  local host_arg="" json=0 module=""
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --json) json=1 ;;
+      -h | --help)
+        echo "Usage: goon why <module> [host] [--json]"
+        return 0
+        ;;
+      -*)
+        error "Unknown option: $1"
+        ;;
+      *)
+        if [ -z "$module" ]; then
+          module="$1"
+        elif [ -z "$host_arg" ]; then
+          host_arg="$1"
+        else
+          error "Too many arguments. Usage: goon why <module> [host] [--json]"
+        fi
+        ;;
+    esac
+    shift
+  done
+
+  [ -n "$module" ] || error "Usage: goon why <module> [host] [--json]"
+
+  local host
+  host="$(get_host "$host_arg")" || exit 1
+
+  local graph module_info
+  graph="$(module_graph_json "$host")" || exit 1
+  module_info="$(jq -c --arg m "$module" '.modules[$m]' <<<"$graph")"
+
+  if [ "$module_info" = "null" ]; then
+    if discover_modules_raw | awk '{print $2}' | grep -Fqx -- "$module"; then
+      info "Module '$module' is a plain module: imported unconditionally, no toggle."
+      return 0
+    fi
+    error "Unknown module '$module' on $host"
+  fi
+
+  if [ "$json" -eq 1 ]; then
+    printf '%s\n' "$module_info"
+    return 0
+  fi
+
+  local enabled default file enabled_by disabled_by dependencies
+  enabled="$(jq -r '.enabled' <<<"$module_info")"
+  default="$(jq -r '.default' <<<"$module_info")"
+  file="$(jq -r '.declarations[0] // empty | sub(".*/modules/"; "modules/") | sub(".*/hosts/"; "hosts/")' <<<"$module_info")"
+  enabled_by="$(jq -r '.enabledBy | join(", ")' <<<"$module_info")"
+  disabled_by="$(jq -r '[.definitions[] | select(.value == false) | .caller] | unique | join(", ")' <<<"$module_info")"
+  dependencies="$(jq -r '.dependencies | join(", ")' <<<"$module_info")"
+
+  local default_label=off
+  [ "$default" = "true" ] && default_label=on
+
+  echo ""
+  if [ "$enabled" = "true" ]; then
+    echo -e "  ${GR}$module${NC}: on"
+    if [ -n "$enabled_by" ]; then
+      echo "    enabled by: $enabled_by"
+    elif [ "$default" = "true" ]; then
+      echo "    enabled by: default"
+    else
+      echo "    enabled by: (no matching definition)"
+    fi
+  else
+    echo -e "  ${YE}$module${NC}: off"
+    if [ -n "$disabled_by" ]; then
+      echo "    disabled by: $disabled_by"
+    else
+      echo "    disabled by: default"
+    fi
+  fi
+  echo "    default: $default_label"
+  [ -n "$file" ] && echo "    file: $file"
+  [ -n "$dependencies" ] && echo "    dependencies: $dependencies"
+  echo ""
+}
+
+cmd_hosts() {
+  local json=0
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --json) json=1 ;;
+      -h | --help)
+        echo "Usage: goon hosts [--json]"
+        return 0
+        ;;
+      *) error "Unknown argument: $1" ;;
+    esac
+    shift
+  done
+
+  if [ "$json" -eq 1 ]; then
+    discover_hosts | jq -R -s 'split("\n") | map(select(length > 0))'
+  else
+    discover_hosts
+  fi
+}
+
+cmd_diff() {
+  [ $# -eq 2 ] || error "Usage: goon diff <host-a> <host-b>"
+
+  local a="$1" b="$2"
+  host_dashboard_exists "$a" || error "Host '$a' not found. Available hosts: $(hosts_csv)"
+  host_dashboard_exists "$b" || error "Host '$b' not found. Available hosts: $(hosts_csv)"
+
+  local a_json b_json
+  a_json="$(nix eval --json .#nixosConfigurations."$a".config.module)" || exit 1
+  b_json="$(nix eval --json .#nixosConfigurations."$b".config.module)" || exit 1
+
+  jq -nr --argjson a "$a_json" --argjson b "$b_json" --arg an "$a" --arg bn "$b" '
+    ($a | to_entries | map(select(.value)) | map(.key)) as $aa
+    | ($b | to_entries | map(select(.value)) | map(.key)) as $bb
+    | (($aa - $bb) | join(", ")) as $onlya
+    | (($bb - $aa) | join(", ")) as $onlyb
+    | (if $onlya != "" then "Only on \($an): \($onlya)" else empty end),
+      (if $onlyb != "" then "Only on \($bn): \($onlyb)" else empty end),
+      (if $onlya == "" and $onlyb == "" then "No enabled-module differences." else empty end)
+  '
+}
+
+cmd_doctor() {
+  local failures=0
+
+  check_cmd() {
+    if command -v "$1" >/dev/null 2>&1; then
+      info "$1: $(command -v "$1")"
+    else
+      warn "Missing dependency: $1"
+      failures=$((failures + 1))
+    fi
+  }
+
+  check_cmd nix
+  check_cmd nh
+  check_cmd jq
+  check_cmd git
+
+  if [ -f "$GOON_DIR/../goon.repo" ]; then
+    local marker
+    marker="$(cat "$GOON_DIR/../goon.repo")"
+    if [ "$marker" = "$REPO" ]; then
+      info "repo marker: $marker"
+    else
+      warn "repo marker points to '$marker', expected '$REPO'"
+      failures=$((failures + 1))
+    fi
+  else
+    info "repo marker: not installed (running from checkout)"
+  fi
+
+  local hosts
+  hosts="$(discover_hosts)"
+  if [ -z "$hosts" ]; then
+    warn "No hosts found under $HOSTS_DIR"
+    failures=$((failures + 1))
+  else
+    info "hosts: $(hosts_csv)"
+  fi
+
+  if command -v git >/dev/null 2>&1 && [ -n "$(git -C "$REPO" status --porcelain 2>/dev/null)" ]; then
+    warn "Working tree has uncommitted changes."
+  fi
+
+  if [ "$failures" -gt 0 ]; then
+    error "Doctor found $failures issue(s)."
+  fi
+  success "Doctor found no issues."
+}
+
+cmd_check() {
+  local all=0
+  local args=()
+
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -a | --all) all=1 ;;
+      *) args+=("$1") ;;
+    esac
+    shift
+  done
+
+  info "Checking flake..."
+  nix flake check "${args[@]}"
+
+  if [ "$all" -eq 1 ]; then
+    local host
+    for host in $(discover_hosts); do
+      info "Evaluating $host..."
+      nix eval --raw .#nixosConfigurations."$host".config.system.build.toplevel.drvPath >/dev/null
+    done
+  fi
+
+  success "Flake check passed!"
+}
+
+cmd_clean() {
+  info "Collecting garbage..."
+  nh clean all --keep 5 "$@"
+  success "Garbage collection complete!"
+}
+
+cmd_fmt() {
+  info "Formatting Nix files..."
+  nix fmt "$@"
+  success "Format complete!"
+}
+
+cmd_search() {
+  [ $# -gt 0 ] || error "Usage: goon search <term>"
+  nix search --inputs-from "$REPO" nixpkgs "$@"
+}
+
+cmd_run() {
+  local pkg="${1:-}"
+  [ -n "$pkg" ] || error "Usage: goon run <pkg> [args]"
+  shift
+
+  if [[ "$pkg" == *#* ]] || [[ "$pkg" == *:* ]] || [[ "$pkg" == .* ]] || [[ "$pkg" == /* ]]; then
+    exec nix run --inputs-from "$REPO" "$pkg" -- "$@"
+  else
+    exec nix run --inputs-from "$REPO" "nixpkgs#$pkg" -- "$@"
+  fi
+}
+
+cmd_shell() {
+  local pkgs=()
+  local pkg
+
+  while [ $# -gt 0 ]; do
+    pkg="$1"
+    if [[ "$pkg" == *#* ]] || [[ "$pkg" == *:* ]] || [[ "$pkg" == .* ]] || [[ "$pkg" == /* ]]; then
+      pkgs+=("$pkg")
+    else
+      pkgs+=("nixpkgs#$pkg")
+    fi
+    shift
+  done
+
+  [ ${#pkgs[@]} -gt 0 ] || error "Usage: goon shell <pkg>..."
+  exec nix shell --inputs-from "$REPO" "${pkgs[@]}"
+}
+
+cmd_tree() {
+  local host_arg="" json=0
+
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --json) json=1 ;;
+      -h | --help)
+        echo "Usage: goon tree [host] [--json]"
+        return 0
+        ;;
+      -*)
+        error "Unknown option: $1"
+        ;;
+      *)
+        [ -z "$host_arg" ] || error "Too many arguments. Usage: goon tree [host] [--json]"
+        host_arg="$1"
+        ;;
+    esac
+    shift
+  done
+
+  local host
+  host="$(get_host "$host_arg")" || exit 1
+
+  if [ "$json" -eq 1 ]; then
+    nix eval --json .#nixosConfigurations."$host".config.system.build.tree
+    return 0
+  fi
+
+  info "Visualizing DAG tree for $host..."
+  nix eval .#nixosConfigurations."$host".config.system.build.tree --json | nix run --inputs-from "$REPO" nixpkgs#python3 -- -c '
+import sys, json
+
+BLUE = "\033[0;34m"
+GREEN = "\033[0;32m"
+RESET = "\033[0m"
+
+def print_tree(d, prefix=""):
+    items = list(d.items())
+    for i, (k, v) in enumerate(items):
+        is_last = (i == len(items) - 1)
+        connector = "└── " if is_last else "├── "
+        has_children = isinstance(v, dict) and v
+        color = BLUE if has_children else RESET
+        print(f"{prefix}{connector}{color}{k}{RESET}")
+        if has_children:
+            extension = "    " if is_last else "│   "
+            print_tree(v, prefix + extension)
+
+try:
+    data = json.load(sys.stdin)
+    host = sys.argv[1] if len(sys.argv) > 1 else ""
+    print(f"{GREEN}[host: {host}]{RESET}")
+    print_tree(data)
+except Exception as e:
+    print(f"Error parsing tree: {e}", file=sys.stderr)
+    sys.exit(1)
+' "$host"
+}
+
+cmd_module() {
+  local verb="${1:-list}"
+  shift 2>/dev/null || true
+  case "$verb" in
+    list) cmd_modules "$@" ;;
+    why) cmd_why "$@" ;;
+    -h | --help) cmd_help ;;
+    *) error "Unknown module subcommand: $verb. Valid: list, why" ;;
+  esac
+}
+
+cmd_help() {
+  echo -e "Usage: ${GR}goon${NC} ${YE}<command>${NC} [args]"
+  echo ""
+  echo -e "${YE}System${NC}"
+  echo -e "  ${GR}build${NC} ${YE}[nh args]${NC}            nh os build"
+  echo -e "  ${GR}boot${NC} ${YE}[nh args]${NC}             nh os boot"
+  echo -e "  ${GR}switch${NC} ${YE}[nh args]${NC}           nh os switch"
+  echo -e "  ${GR}test${NC} ${YE}[nh args]${NC}             nh os test"
+  echo -e "  ${GR}update${NC} ${YE}[nh args]${NC}           nh os switch -u"
+  echo -e "  ${GR}generations${NC} ${YE}[args]${NC}          nh os info"
+  echo -e "  ${GR}rollback${NC} ${YE}[args]${NC}             nh os rollback"
+  echo -e "  ${GR}clean${NC} ${YE}[args]${NC}                nh clean all --keep 5"
+  echo -e "  ${GR}check${NC} ${YE}[--all]${NC}               nix flake check"
+  echo -e "  ${GR}fmt${NC} ${YE}[args]${NC}                 nix fmt"
+  echo -e "  ${GR}dir${NC}                          open a shell in the flake"
+  echo ""
+  echo -e "${YE}Packages${NC}"
+  echo -e "  ${GR}search${NC} ${YE}<term>${NC}               nix search nixpkgs"
+  echo -e "  ${GR}run${NC} ${YE}<pkg> [args]${NC}            nix run nixpkgs#<pkg>"
+  echo -e "  ${GR}shell${NC} ${YE}<pkg>...${NC}               nix shell nixpkgs#<pkg>"
+  echo ""
+  echo -e "${YE}Modules${NC}"
+  echo -e "  ${GR}modules${NC} ${YE}[host] [--json]${NC}       list enabled/disabled modules"
+  echo -e "  ${GR}why${NC} ${YE}<module> [host] [--json]${NC} explain a module's state"
+  echo -e "  ${GR}tree${NC} ${YE}[host] [--json]${NC}       visualize the module DAG"
+  echo -e "  ${GR}module list${NC} ${YE}[host]${NC}          alias for goon modules"
+  echo ""
+  echo -e "${YE}Hosts${NC}"
+  echo -e "  ${GR}hosts${NC} ${YE}[--json]${NC}               list hosts"
+  echo -e "  ${GR}diff${NC} ${YE}<host-a> <host-b>${NC}      compare enabled modules"
+  echo -e "  ${GR}doctor${NC}                        check paths, tools and host dirs"
+  echo ""
+  echo -e "  ${GR}help${NC}                          show this help"
+  echo ""
+  echo -e "${YE}System commands pass ${GR}-H <host>${YE} through to nh.${NC}"
+}
+
+# --- Router ---
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+  help | -h | --help) cmd_help ;;
+  build | boot | switch | test) exec nh os "$cmd" "$@" ;;
+  update) exec nh os switch -u "$@" ;;
+  generations) exec nh os info "$@" ;;
+  rollback) exec nh os rollback "$@" ;;
+  check) cmd_check "$@" ;;
+  clean) cmd_clean "$@" ;;
+  fmt) cmd_fmt "$@" ;;
+  dir)
+    info "Entering $REPO..."
+    exec "${SHELL:-bash}"
+    ;;
+  search) cmd_search "$@" ;;
+  run) cmd_run "$@" ;;
+  shell) cmd_shell "$@" ;;
+  module) cmd_module "$@" ;;
+  modules) cmd_modules "$@" ;;
+  why) cmd_why "$@" ;;
+  tree) cmd_tree "$@" ;;
+  hosts) cmd_hosts "$@" ;;
+  diff) cmd_diff "$@" ;;
+  doctor) cmd_doctor ;;
+  *) error "Unknown command: $cmd. Run 'goon help' for a list of commands." ;;
+esac

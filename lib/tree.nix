@@ -2,6 +2,7 @@
 # Core DAG dependency resolver for the Dendritic architecture.
 # Reads the global module definitions and dynamically extracts dependencies.
 {
+  config,
   lib,
   options,
   ...
@@ -69,10 +70,38 @@ let
             { };
       }) targetList
     );
+
+  moduleTree = buildTree hostIncludes [ ];
+
+  moduleDefinitions =
+    m:
+    builtins.filter (def: def.caller != m) (
+      map (def: {
+        inherit (def) file value;
+        caller = if builtins.hasAttr def.file fileToMod then fileToMod.${def.file} else "host";
+      }) options.module.${m}.definitionsWithLocations
+    );
+
+  enabledBy =
+    m:
+    lib.unique (map (def: def.caller) (builtins.filter (def: def.value == true) (moduleDefinitions m)));
+
+  moduleGraph = {
+    modules = lib.genAttrs modNames (m: {
+      enabled = config.module.${m};
+      default = options.module.${m}.default;
+      enabledBy = enabledBy m;
+      definitions = moduleDefinitions m;
+      dependencies = registry.${m} or [ ];
+      declarations = options.module.${m}.declarations;
+    });
+    tree = moduleTree;
+  };
 in
 {
-  # We still define this so nyx tree can read it
+  # We still define this so goon tree can read it
   config = {
-    system.build.tree = buildTree hostIncludes [ ];
+    system.build.tree = moduleTree;
+    system.build.moduleGraph = moduleGraph;
   };
 }

@@ -8,7 +8,7 @@
 let
   scriptDir = ./.;
 
-  nyx-scripts = pkgs.runCommand "nyx-scripts" { } ''
+  goon = pkgs.runCommand "goon" { } ''
     mkdir -p $out/bin
     if [ -d ${scriptDir} ]; then
       shopt -s dotglob
@@ -22,13 +22,14 @@ let
         chmod +x $out/bin/*
       fi
     fi
-    echo ${repo} > $out/nyx.repo
+    echo ${repo} > $out/goon.repo
   '';
 in
 lib.module config "scripts" true {
   homeManager = _: {
     home.packages = [
-      nyx-scripts
+      goon
+      pkgs.jq
     ];
   };
 }
