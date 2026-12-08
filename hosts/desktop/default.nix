@@ -25,6 +25,7 @@
   module.opencode = true;
   module.herdr = true;
   module.craft = true;
+  module.phoenix = true;
   module.spicetify = true;
   module.sonora = true;
   module.starship = true;
