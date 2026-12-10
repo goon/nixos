@@ -35,7 +35,7 @@
 }:
 let
   version = "0.1.0.2498";
-  loaderVersion = "2026.12.07.1821-8cc24e8";
+  loaderVersion = "2026.12.08.1245-89e405e2b";
 
   runtimeLibs = [
     alsa-lib
@@ -74,14 +74,14 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     name = "discord-phoenix-${version}.distro";
-    url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro";
-    hash = "sha256-HBLOjhvHxbapC8wt4s+F9R3gOUfHZTjxF+Q3zo+lI9c=";
+    url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.2/full.distro";
+    hash = "sha256-VonmR5vcy1RwMDSbNHXfmLN7mHTtdRttkn6mg4iP8IQ=";
   };
 
   sunbird = fetchurl {
     name = "libphoenix-${loaderVersion}.so";
     url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-    hash = "sha256-hfap/6JqUrynlUGTuF1T8G3JWeLfM23AZhaIHlByaz8=";
+    hash = "sha256-oATc3veZGv+tT30+uqU2FXZuZ3Tm5eCVXvt7J48EuLA=";
   };
 
   nativeBuildInputs = [
@@ -108,7 +108,7 @@ stdenv.mkDerivation {
   '';
 
   postFixup = ''
-    makeWrapper "$out/libexec/discord-phoenix/bin/discord-phoenix" "$out/bin/discord-phoenix" \
+    makeWrapper "$out/libexec/discord-phoenix/bin/DiscordDevelopment" "$out/bin/discord-phoenix" \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
       --prefix LD_PRELOAD : "$out/lib/libphoenix.so" \
       --prefix LD_PRELOAD : "${wayland}/lib/libwayland-client.so.0"
