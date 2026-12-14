@@ -1,19 +1,20 @@
+{ modules, ... }:
 {
   imports = [
     ./hardware-configuration.nix
+
+    modules.monitors
+    modules.virtualisation
+
+    modules.hyprland
+
+    modules.firefox
+    modules.git
+    modules.kitty
+    modules.nvf
+    modules.starship
+    modules.yazi
   ];
-
-  module.hyprland = true;
-
-  module.monitors = true;
-  module.virtualisation = true;
-
-  module.firefox = true;
-  module.git = true;
-  module.kitty = true;
-  module.nvf = true;
-  module.starship = true;
-  module.yazi = true;
 
   networking.hostName = "sandbox";
 
@@ -21,6 +22,4 @@
     max-jobs = 2;
     cores = 2;
   };
-
-  globals.stateVersion = "25.11";
 }

@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.module config "starship" false {
+_: {
   homeManager = {
     programs.starship = {
       enable = true;

@@ -1,11 +1,10 @@
 {
-  config,
-  lib,
   pkgs,
+  globals,
   ...
 }:
-lib.module config "fonts" false {
-  config = {
+{
+  nixos = {
     fonts.packages = with pkgs; [
       corefonts
       google-fonts
@@ -25,8 +24,8 @@ lib.module config "fonts" false {
         rgba = "rgb";
       };
       defaultFonts = {
-        monospace = [ config.globals.userFonts.monospace ];
-        sansSerif = [ config.globals.userFonts.sansSerif ];
+        monospace = [ globals.userFonts.monospace ];
+        sansSerif = [ globals.userFonts.sansSerif ];
       };
     };
   };

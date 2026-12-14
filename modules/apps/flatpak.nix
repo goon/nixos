@@ -1,35 +1,32 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.module config "flatpak" false {
-  services.flatpak = {
-    enable = true;
-    uninstallUnmanaged = true;
-    update.onActivation = true;
+_: {
+  nixos = {
+    services.flatpak = {
+      enable = true;
+      uninstallUnmanaged = true;
+      update.onActivation = true;
 
-    remotes = [
-      {
-        name = "flathub";
-        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-      }
-    ];
+      remotes = [
+        {
+          name = "flathub";
+          location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+        }
+      ];
 
-    packages = [
-      "com.usebottles.bottles"
-      "com.parsecgaming.parsec"
-    ];
+      packages = [
+        "com.usebottles.bottles"
+        "com.parsecgaming.parsec"
+      ];
 
-    overrides = {
-      "com.usebottles.bottles" = {
-        Context.filesystems = [
-          "/mnt/Rocket"
-          "xdg-data/Steam:ro"
-        ];
-        Environment = {
-          WINE_SIMULATE_WRITECOPY = "1";
-          WINE_DISABLE_GPU_SANDBOX = "1";
+      overrides = {
+        "com.usebottles.bottles" = {
+          Context.filesystems = [
+            "/mnt/Rocket"
+            "xdg-data/Steam:ro"
+          ];
+          Environment = {
+            WINE_SIMULATE_WRITECOPY = "1";
+            WINE_DISABLE_GPU_SANDBOX = "1";
+          };
         };
       };
     };

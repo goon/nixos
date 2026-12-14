@@ -1,10 +1,8 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
-lib.module config "opencode" false {
+{
   homeManager = _: {
     programs.opencode = {
       enable = true;

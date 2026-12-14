@@ -45,7 +45,8 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 
 - `flake.nix` & `flake.lock` — Define the entry points and locks dependencies. 
 - `hosts/` —  Contains host specific configuration.
-- `lib/` — Custom abstractions for modules, options and utilities.
+- `formatter.nix` — treefmt configuration.
+- `lib/` — Glue: `recursive.nix` builds the module catalogue, `forge.nix` assembles hosts.
 - `modules/` — Contains nix and home manager modules.
 - `bootstrap.sh` — Fresh-install script; run `./bootstrap.sh` from the repo root. Generic helper scripts (`cheat`, `colors`, `notify`) live in the separate `goon/scripts` repo, consumed here as a flake input.
 - `wallpapers/` — Collection of wallpapers for your viewing pleasure.
@@ -57,38 +58,25 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 - `modules/hardware` — Hardware Configurations
 - `modules/session` — Environment Configurations
 
-### The Dendritic Module Engine
+### Modules
 
-To heavily reduce boilerplate traditionally associated with mixing NixOS and Home Manager configurations a custom abstraction engine is used (`lib.module`). 
+Each file under `modules/apps/`, `modules/session/` or `modules/hardware/` is a module returning a pair — a NixOS half and/or a Home Manager half, colocated in one file:
 
 ```nix
-{ config, lib, pkgs, ... }:
-lib.module config "moduleName" true {
-  # 1. System Layer
-  config = {
-    services.example.enable = true;
-    environment.systemPackages = [ pkgs.example-package ];
-  };
-
-  # 2. Home Manager Layer
-  homeManager = { config, globals, ... }: {
-    programs.example = {
-      enable = true;
-      settings = { ... };
-    };
-  };
+{ pkgs, ... }:
+{
+  nixos.services.example.enable = true;
+  homeManager.programs.example.settings = { ... };
 }
 ```
 
-The `config` and `homeManager` blocks are automatically parsed and natively wired into NixOS and Home Manager under the hood, ensuring that modules remain flat, organised and stripped of boilerplate.
+`lib/recursive.nix` descends `modules/` and builds a catalogue keyed by module name (`modules.kitty`, `modules.hyprland`), enforcing unique names; each catalogue entry is translated to a plain NixOS module (its `homeManager` half registered via `home-manager.sharedModules`). `modules/core/` is always-on bedrock, imported by `lib/forge.nix` for every host. Modules coordinate through declared options rather than imports (e.g. Hyprland sets `wayland.enable`, declared by Wayland).
 
-Every `.nix` file under `modules/` is automatically discovered and imported by `lib/recursive.nix`, preventing the need for imports. The importer skips private files prefixed with `_` or `.`. To disable or enable a module on a given host, a boolean toggle e.g. `module.<name> = <true/false>;` can be set.
+Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it enables by name, plus host-specific deltas. `lib/forge.nix` assembles each host from username, stateVersion and host name. Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
 
-Hosts are formed by combining the auto discovered modules with host specific overrides in `hosts/<hostname>/default.nix`. Where the host file serves as a **dendritic dashboard** for enabling hardware support, and documenting which modules are explicitly enabled or disabled.
+### Globals
 
-### Globals 
-
-Global options are defined centrally in `modules/globals.nix` under the `globals.` namespace. They allow hosts to share common system settings and user preferences across both NixOS and Home Manager modules.
+Shared values (terminal, fonts, default apps) are defined centrally as a plain attrset in `modules/globals.nix` and passed to both NixOS and Home Manager modules as `globals`.
 
 ## Formatting 
 
@@ -98,7 +86,7 @@ The code quality and formatting is enforced via [**treefmt-nix**](https://github
 - [`deadnix`](https://github.com/astro/deadnix) — Scans for unused `let` bindings, unreferenced function arguments and dead `with` statements.
 - [`statix`](https://github.com/nerdypepper/statix) — Analyses expressions for anti-patterns e.g. unused `args`, unnecessary `with` statements and deprecated idioms.
 
-The formatter module at `lib/formatter.nix` is passed through `treefmt-nix`'s `evalModule`, which outputs a combined wrapper binary. The wrapper runs all three tools in sequence.
+The formatter module at `formatter.nix` is passed through `treefmt-nix`'s `evalModule`, which outputs a combined wrapper binary. The wrapper runs all three tools in sequence.
 
 ## Deployment
 

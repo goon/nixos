@@ -1,35 +1,34 @@
+{ modules, ... }:
 {
   imports = [
     ./hardware-configuration.nix
+
+    modules.radeon
+    modules.monitors
+    modules.logitech
+    modules.wooting
+
+    modules.hyprland
+
+    modules.zed
+    modules.firefox
+    modules.helium
+    modules.flatpak
+    modules.gaming
+    modules.git
+    modules.gnome
+    modules.harbor
+    modules.kitty
+    modules.localsend
+    modules.nixcord
+    modules.nvf
+    modules.obsidian
+    modules.opencode
+    modules.herdr
+    modules.craft
+    modules.sonora
+    modules.starship
   ];
-
-  module.hyprland = true;
-
-  module.radeon = true;
-  module.monitors = true;
-  module.logitech = true;
-  module.wooting = true;
-
-  module.zed = true;
-  module.firefox = true;
-  module.helium = true;
-  module.flatpak = true;
-  module.gaming = true;
-  module.git = true;
-  module.gnome = true;
-  module.harbor = true;
-  module.kitty = true;
-  module.localsend = true;
-  module.nixcord = true;
-  module.nvf = true;
-  module.obsidian = true;
-  module.opencode = true;
-  module.herdr = true;
-  module.craft = true;
-  module.spicetify = false;
-  module.sonora = true;
-  module.starship = true;
-  module.yazi = false;
 
   networking.hostName = "desktop";
 
@@ -47,6 +46,4 @@
     max-jobs = 10;
     cores = 10;
   };
-
-  globals.stateVersion = "25.11";
 }

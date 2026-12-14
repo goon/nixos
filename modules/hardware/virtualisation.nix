@@ -1,10 +1,5 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.module config "virtualisation" false {
-  config = {
+_: {
+  nixos = {
     virtualisation.vmware.guest.enable = true;
 
     environment.sessionVariables = {

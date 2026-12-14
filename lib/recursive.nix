@@ -1,45 +1,72 @@
-# ── RECURSIVE.NIX ────────────
-# Helper function that recursively traverses the modules/ directory.
-# Finds all valid .nix files and returns them as a flat list of paths
-# to be natively ingested by the NixOS module system.
+# Directory -> catalogue attrset mapping module basename -> translated module.
+# Descends subdirectories (skipping core/), requires unique basenames.
 dir:
 let
-  recurse =
+  isNix =
+    n:
+    builtins.stringLength n > 4
+    && builtins.substring (builtins.stringLength n - 4) 4 n == ".nix"
+    && n != "default.nix"
+    && n != "globals.nix";
+
+  collect =
     path:
     let
-      dirContents = builtins.readDir path;
-      names = builtins.attrNames dirContents;
-
-      processItem =
-        name:
-        let
-          type = dirContents.${name};
-          fullPath = path + ("/" + name);
-
-          isPrivate =
-            let
-              firstChar = builtins.substring 0 1 name;
-            in
-            firstChar == "_" || firstChar == ".";
-
-          isNixFile =
-            let
-              len = builtins.stringLength name;
-            in
-            len > 4 && builtins.substring (len - 4) 4 name == ".nix" && name != "default.nix" && !isPrivate;
-        in
-        if type == "directory" then
-          if isPrivate then
-            [ ]
-          else if builtins.pathExists (fullPath + "/default.nix") then
-            [ (fullPath + "/default.nix") ]
-          else
-            recurse fullPath
-        else if (type == "regular" || type == "symlink") && isNixFile then
-          [ fullPath ]
-        else
-          [ ];
+      entries = builtins.readDir path;
+      names = builtins.attrNames entries;
+      files = map (n: path + "/${n}") (builtins.filter isNix names);
+      subdirs = map (n: path + "/${n}") (
+        builtins.filter (n: entries.${n} == "directory" && n != "core") names
+      );
     in
-    builtins.concatLists (map processItem names);
+    files ++ builtins.concatMap collect subdirs;
+
+  paths = collect dir;
+  base = p: builtins.baseNameOf (builtins.toString p);
+  moduleName = p: builtins.substring 0 (builtins.stringLength (base p) - 4) (base p);
+  names = map moduleName paths;
+  dupes = builtins.filter (n: builtins.length (builtins.filter (m: m == n) names) > 1) names;
+
+  translate =
+    p:
+    {
+      config,
+      globals,
+      inputs,
+      lib,
+      modules,
+      options,
+      pkgs,
+      repo,
+      username,
+      ...
+    }:
+    let
+      f = import p {
+        inherit
+          config
+          globals
+          inputs
+          lib
+          modules
+          options
+          pkgs
+          repo
+          username
+          ;
+      };
+    in
+    {
+      imports = [ (f.nixos or { }) ] ++ (f.requires or [ ]);
+      home-manager.sharedModules = lib.optional (f ? homeManager) f.homeManager;
+    };
 in
-recurse dir
+if dupes != [ ] then
+  throw "duplicate module name(s) in ${toString dir}: ${builtins.concatStringsSep ", " dupes}"
+else
+  builtins.listToAttrs (
+    map (p: {
+      name = moduleName p;
+      value = translate p;
+    }) paths
+  )

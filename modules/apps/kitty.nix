@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.module config "kitty" false {
+_: {
   homeManager = { globals, ... }: {
     programs.kitty = {
       enable = true;

@@ -1,10 +1,8 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
-lib.module config "firefox" false {
+{
   homeManager =
     {
       config,

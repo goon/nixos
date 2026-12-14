@@ -1,10 +1,9 @@
 {
-  config,
-  lib,
   pkgs,
+  globals,
   ...
 }:
-lib.module config "yazi" false {
+{
   homeManager = {
     home.packages = [ pkgs.trash-cli ];
     programs.yazi = {
@@ -44,7 +43,7 @@ lib.module config "yazi" false {
       keymap.mgr.prepend_keymap = [
         {
           on = "!";
-          run = "shell \"${config.globals.userTerminal}\" --orphan --confirm";
+          run = "shell \"${globals.userTerminal}\" --orphan --confirm";
           desc = "Open Terminal in CWD";
         }
         {

@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.module config "zed" false {
+_: {
   homeManager = { globals, ... }: {
     programs.zed-editor = {
       enable = true;

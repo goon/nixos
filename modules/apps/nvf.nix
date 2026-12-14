@@ -1,10 +1,8 @@
 {
-  config,
-  lib,
   inputs,
   ...
 }:
-lib.module config "nvf" false {
+{
   homeManager = {
     imports = [ inputs.nvf.homeModules.default ];
     programs.nvf = {

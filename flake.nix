@@ -42,13 +42,38 @@
       ...
     }:
     let
-      extendedLib = import ./lib {
-        inherit inputs;
-        inherit (nixpkgs) lib;
-      };
+      forge = import ./lib/forge.nix { inherit inputs nixpkgs; };
     in
-    extendedLib.mkOutputs {
-      inherit self nixpkgs;
-      systems = [ "x86_64-linux" ];
+    {
+      nixosConfigurations = {
+        desktop = forge {
+          username = "michael";
+          stateVersion = "25.11";
+          host = "desktop";
+        };
+        sandbox = forge {
+          username = "virt";
+          stateVersion = "25.11";
+          host = "sandbox";
+        };
+      };
+
+      formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" ] (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        (inputs.treefmt-nix.lib.evalModule pkgs ./formatter.nix).config.build.wrapper
+      );
+
+      checks = nixpkgs.lib.genAttrs [ "x86_64-linux" ] (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          formatting = (inputs.treefmt-nix.lib.evalModule pkgs ./formatter.nix).config.build.check self;
+        }
+      );
     };
 }

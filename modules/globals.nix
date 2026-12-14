@@ -1,83 +1,20 @@
+{ username, repo }:
 {
-  config,
-  lib,
-  username,
-  repo,
-  ...
-}:
-{
-  config = {
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      backupFileExtension = "backup";
+  userTerminal = "kitty";
 
-      users.${username} = {
-        home = {
-          inherit username;
-          homeDirectory = config.globals.paths.home;
-          stateVersion = config.globals.stateVersion;
-        };
-      };
-    };
-
-    system.stateVersion = config.globals.stateVersion;
+  userFonts = {
+    sansSerif = "Inter";
+    monospace = "JetBrains Mono";
   };
 
-  options.globals = {
-    stateVersion = lib.mkOption {
-      type = lib.types.str;
-    };
-
-    userTerminal = lib.mkOption {
-      type = lib.types.str;
-      default = "kitty";
-    };
-
-    paths = {
-      home = lib.mkOption {
-        type = lib.types.str;
-        default = "/home/${username}";
-      };
-    };
-
-    repo = lib.mkOption {
-      type = lib.types.str;
-      default = repo;
-    };
-
-    userFonts = {
-      sansSerif = lib.mkOption {
-        type = lib.types.str;
-        default = "Inter";
-      };
-      monospace = lib.mkOption {
-        type = lib.types.str;
-        default = "JetBrains Mono";
-      };
-    };
-
-    apps = {
-      browser = lib.mkOption {
-        type = lib.types.str;
-        default = "helium.desktop";
-      };
-      editor = lib.mkOption {
-        type = lib.types.str;
-        default = "nvim.desktop";
-      };
-      imageViewer = lib.mkOption {
-        type = lib.types.str;
-        default = "ruhepl.desktop";
-      };
-      mediaPlayer = lib.mkOption {
-        type = lib.types.str;
-        default = "ruhepl.desktop";
-      };
-      fileManager = lib.mkOption {
-        type = lib.types.str;
-        default = "ruhefi.desktop";
-      };
-    };
+  apps = {
+    browser = "helium.desktop";
+    editor = "nvim.desktop";
+    imageViewer = "ruhepl.desktop";
+    mediaPlayer = "ruhepl.desktop";
+    fileManager = "ruhefi.desktop";
   };
+
+  paths.home = "/home/${username}";
+  inherit repo;
 }

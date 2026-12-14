@@ -1,11 +1,10 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
-lib.module config "gnome" false {
-  config = {
+{
+  nixos = {
+
     services = {
       #devmon.enable = true; # automount daemon (not gnome rel.)
       #    accounts-daemon.enable = true;
@@ -15,7 +14,6 @@ lib.module config "gnome" false {
       };
     };
   };
-
   homeManager = {
     home.packages = with pkgs; [
       # nautilus

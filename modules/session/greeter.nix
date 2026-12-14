@@ -1,10 +1,5 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.module config "greeter" false {
-  config = {
+_: {
+  nixos = {
     security.pam.services.ly.enableGnomeKeyring = true;
     services.displayManager.ly = {
       enable = true;

@@ -1,10 +1,10 @@
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
-lib.module config "wooting" false {
-  services.udev.packages = [ pkgs.wooting-udev-rules ];
-  environment.systemPackages = [ pkgs.wootility ];
+{
+  nixos = {
+    services.udev.packages = [ pkgs.wooting-udev-rules ];
+    environment.systemPackages = [ pkgs.wootility ];
+  };
 }

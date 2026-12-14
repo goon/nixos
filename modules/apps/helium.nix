@@ -1,12 +1,11 @@
 {
-  config,
-  lib,
   pkgs,
   username,
   ...
 }:
-lib.module config "helium" false {
-  config = {
+{
+  nixos = {
+
     environment.etc."chromium/policies/managed/helium-theme.json" = {
       text = "{}";
       mode = "0664";
@@ -22,8 +21,7 @@ lib.module config "helium" false {
       RestoreOnStartupURLs = [ "https://duckduckgo.com/" ];
     };
   };
-
   homeManager = _: {
-    home.packages = [ (pkgs.callPackage ../../pkgs/helium.nix { }) ];
+    home.packages = [ pkgs.helium ];
   };
 }

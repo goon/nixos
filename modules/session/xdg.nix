@@ -1,11 +1,12 @@
 {
-  config,
   lib,
   pkgs,
+  globals,
   ...
 }:
-lib.module config "xdg" false {
-  config = {
+{
+  nixos = {
+
     environment.systemPackages = [
       pkgs.xdg-user-dirs
       pkgs.xdg-terminal-exec
@@ -17,7 +18,6 @@ lib.module config "xdg" false {
       extraPortals = lib.mkForce [ pkgs.xdg-desktop-portal-hyprland ];
     };
   };
-
   homeManager = {
     xdg = {
       enable = true;
@@ -30,7 +30,7 @@ lib.module config "xdg" false {
         enable = true;
         defaultApplications =
           let
-            inherit (config.globals) apps;
+            inherit (globals) apps;
             assoc = app: map (m: lib.nameValuePair m app);
           in
           {

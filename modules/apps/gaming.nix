@@ -1,12 +1,12 @@
 {
-  config,
   lib,
   pkgs,
   inputs,
   ...
 }:
-lib.module config "gaming" false {
-  config = {
+{
+  nixos = {
+
     imports = [
       inputs.nix-gaming.nixosModules.pipewireLowLatency
     ];
@@ -46,11 +46,10 @@ lib.module config "gaming" false {
       trusted-public-keys = [ "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4=" ];
     };
   };
-
   homeManager = _: {
     home.packages = [
-      (pkgs.callPackage ../../pkgs/jagex.nix { })
-      (pkgs.callPackage ../../pkgs/wfhelper.nix { })
+      pkgs.jagex
+      pkgs.wfhelper
     ];
   };
 }

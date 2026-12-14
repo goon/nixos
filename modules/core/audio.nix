@@ -1,6 +1,7 @@
 {
   config,
   username,
+  globals,
   ...
 }:
 {
@@ -18,7 +19,7 @@
       enable = true;
       user = username;
       settings = {
-        music_directory = "${config.globals.paths.home}/Music";
+        music_directory = "${globals.paths.home}/Music";
         audio_output = [
           {
             type = "pulse";

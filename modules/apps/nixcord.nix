@@ -1,10 +1,8 @@
 {
-  config,
-  lib,
   inputs,
   ...
 }:
-lib.module config "nixcord" false {
+{
   homeManager = {
     imports = [ inputs.nixcord.homeModules.nixcord ];
 

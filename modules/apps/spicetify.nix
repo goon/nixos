@@ -1,6 +1,4 @@
 {
-  config,
-  lib,
   pkgs,
   inputs,
   ...
@@ -8,7 +6,7 @@
 let
   spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
-lib.module config "spicetify" false {
+{
   homeManager = {
     imports = [
       inputs.spicetify-nix.homeManagerModules.default

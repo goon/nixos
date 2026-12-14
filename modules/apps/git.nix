@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.module config "git" false {
+_: {
   homeManager = {
     programs = {
       git = {

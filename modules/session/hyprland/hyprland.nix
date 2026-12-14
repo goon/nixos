@@ -1,17 +1,17 @@
 {
-  config,
-  lib,
+  modules,
   pkgs,
   ...
 }:
-lib.module config "hyprland" false {
-  config = {
-    module.wayland = true;
+{
+  requires = [ modules.wayland ];
+  nixos = {
+
+    wayland.enable = true;
     programs.hyprland = {
       enable = true;
     };
   };
-
   homeManager =
     {
       config,

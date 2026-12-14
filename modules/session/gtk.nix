@@ -1,15 +1,13 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
-lib.module config "gtk" false {
-  config = {
+{
+  nixos = {
+
     services.dbus.enable = true;
     programs.dconf.enable = true;
   };
-
   homeManager =
     {
       config,

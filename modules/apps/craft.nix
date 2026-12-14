@@ -1,11 +1,9 @@
 {
-  config,
-  lib,
   inputs,
   ...
 }:
-lib.module config "craft" false {
-  config = {
+{
+  nixos = {
     imports = [ inputs.nix-craftapps.nixosModules.default ];
     programs.craftapps = {
       enable = true;
