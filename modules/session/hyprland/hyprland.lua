@@ -62,6 +62,9 @@ hl.config({
     dwindle = {
         preserve_split = true,
     },
+    render = {
+        cm_auto_hdr = 0,
+    },
 })
 
 -- Animation Curves
@@ -92,23 +95,32 @@ local mainMod = "SUPER"
 
 -- Applications
 
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("kitty -e yazi"))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("kitty -e nvim"))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty -1"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ruhefi"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("kitty -1 -e nvim"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("helium"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("obsidian"))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty --title float"))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
-hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call equalizer toggle"))
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("qs ipc call settings toggle"))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty -1 --title float"))
+-- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
+-- hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
+-- hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call equalizer toggle"))
+-- hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("qs ipc call settings toggle"))
+
+-- Ruhe (same binds as the commented-out Yaks ones above)
+local ruhe = "ruhe"
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(ruhe .. " --ipc launcher"))
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(ruhe .. " --ipc wallpaper"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(ruhe .. " --ipc equalizer"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(ruhe .. " --ipc settings"))
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("scratchpad"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.window.move({ workspace = "special:scratchpad" }))
 
 -- Screenshot & Recording
 
-hl.bind("Print", hl.dsp.exec_cmd("qs ipc call screenshot toggle"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("qs ipc call recording toggle"))
+-- hl.bind("Print", hl.dsp.exec_cmd("qs ipc call screenshot toggle"))
+-- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("qs ipc call recording toggle"))
+hl.bind("Print", hl.dsp.exec_cmd(ruhe .. " --ipc screenshot"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(ruhe .. " --ipc recording"))
 
 -- Power
 
@@ -180,7 +192,7 @@ for _, match_criteria in ipairs(float_apps) do
         name = "float_" .. name_suffix,
         match = match_criteria,
         float = true,
-        size = { 1000, 600 },
+        size = { 1200, 800 },
         center = true,
     })
 end
@@ -188,14 +200,14 @@ end
 -- Special Workspace Apps
 
 hl.window_rule({
-    match = { class = "^(vesktop|sonora)$" },
+    match = { class = "^(com\\.discord\\.libdiscord|sonora)$" },
     workspace = "special:scratchpad",
 })
 
 -- Layer Rules
 
 hl.layer_rule({
-    match = { namespace = "yaks.*" },
+    match = { namespace = "ruhe.*" },
     blur = true,
     ignore_alpha = 0.5,
     no_anim = true,
@@ -204,7 +216,7 @@ hl.layer_rule({
 -- The screenshot overlay draws its own scrim over the frozen frame, so a blur
 -- behind it just smears the selection. Later rules win, so this is an override.
 hl.layer_rule({
-    match = { namespace = "yaks:screenshot" },
+    match = { namespace = "ruhe:screenshot" },
     blur = false,
 })
 
@@ -220,6 +232,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprland-session.target")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
-    hl.exec_cmd("vesktop")
+    hl.exec_cmd("discord-phoenix")
     hl.exec_cmd("sonora")
+    hl.exec_cmd("ruhe")
+    hl.exec_cmd("kitty -1 --start-as=hidden")
 end)

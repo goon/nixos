@@ -8,7 +8,11 @@ lib.module config "git" false {
     programs = {
       git = {
         enable = true;
-        ignores = [ "AGENTS.md" ];
+        ignores = [
+          "AGENTS.md"
+          "result"
+          ".direnv"
+        ];
         settings = {
           user = {
             name = "goon";

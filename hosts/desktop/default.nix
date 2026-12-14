@@ -12,6 +12,7 @@
 
   module.zed = true;
   module.firefox = true;
+  module.helium = true;
   module.flatpak = true;
   module.gaming = true;
   module.git = true;
@@ -25,11 +26,10 @@
   module.opencode = true;
   module.herdr = true;
   module.craft = true;
-  module.phoenix = true;
-  module.spicetify = true;
+  module.spicetify = false;
   module.sonora = true;
   module.starship = true;
-  module.yazi = true;
+  module.yazi = false;
 
   networking.hostName = "desktop";
 

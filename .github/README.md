@@ -47,7 +47,7 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 - `hosts/` —  Contains host specific configuration.
 - `lib/` — Custom abstractions for modules, options and utilities.
 - `modules/` — Contains nix and home manager modules.
-- `scripts/` — Contains various helper scripts.
+- `bootstrap.sh` — Fresh-install script; run `./bootstrap.sh` from the repo root. Generic helper scripts (`cheat`, `colors`, `notify`) live in the separate `goon/scripts` repo, consumed here as a flake input.
 - `wallpapers/` — Collection of wallpapers for your viewing pleasure.
 
 ## Modules 
@@ -116,17 +116,14 @@ The formatter module at `lib/formatter.nix` is passed through `treefmt-nix`'s `e
 
 ```bash
    nix-shell -p git
-   git clone --recursive https://github.com/goon/nixos ~/.nixos
+   git clone https://github.com/goon/nixos ~/.nixos
    cd ~/.nixos
 ```
-
-> [!NOTE]
-> The `--recursive` flag ensures the `yaks` quickshell submodule is pulled.
 
 2. **Run the Bootstrap Script**
 
 ```bash
-   ./scripts/bootstrap
+   ./bootstrap.sh
 ```
 
 ## Credits

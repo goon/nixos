@@ -11,8 +11,6 @@ lib.module config "gaming" false {
       inputs.nix-gaming.nixosModules.pipewireLowLatency
     ];
 
-    nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-
     hardware.xone.enable = true;
 
     environment.systemPackages = with pkgs; [
@@ -24,7 +22,7 @@ lib.module config "gaming" false {
     programs = {
       steam = {
         enable = true;
-        package = pkgs.millennium-steam;
+        package = pkgs.steamWithMillennium;
         remotePlay.openFirewall = true;
         dedicatedServer.openFirewall = true;
         localNetworkGameTransfers.openFirewall = true;

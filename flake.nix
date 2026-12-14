@@ -6,9 +6,6 @@
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    quickshell.url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-    quickshell.inputs.nixpkgs.follows = "nixpkgs";
-
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-gaming.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -26,14 +23,16 @@
     nixcord.url = "github:FlameFlag/nixcord";
     nixcord.inputs.nixpkgs.follows = "nixpkgs";
 
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-    millennium.inputs.nixpkgs.follows = "nixpkgs";
-
     sonora.url = "github:sonorahq/sonora";
-    sonora.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-craftapps.url = "github:olafkfreund/nix-craftapps";
     nix-craftapps.inputs.nixpkgs.follows = "nixpkgs";
+
+    xin.url = "github:goon/xin";
+    xin.inputs.nixpkgs.follows = "nixpkgs";
+
+    scripts.url = "github:goon/scripts";
+    scripts.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

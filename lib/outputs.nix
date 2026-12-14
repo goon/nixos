@@ -1,7 +1,6 @@
 # ── OUTPUTS.NIX ──────────────
 # The main evaluation engine for the flake.
-# Bootstraps the recursive module tree, applies base system overlays
-# and generates all flake outputs.
+# Bootstraps the recursive module tree and generates all flake outputs.
 {
   lib,
   inputs,
@@ -24,12 +23,8 @@
             inherit (config) globals;
           };
         })
-        {
-          nixpkgs.overlays = if builtins.pathExists ../overlays then import ../overlays else [ ];
-        }
         inputs.home-manager.nixosModules.default
         inputs.nix-flatpak.nixosModules.nix-flatpak
-        ../scripts
       ]
       ++ tree;
     in

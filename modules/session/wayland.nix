@@ -9,7 +9,6 @@ lib.module config "wayland" false {
     module.xdg = true;
     module.gtk = true;
     module.qt = true;
-    module.quickshell = true;
     module.fonts = true;
     module.greeter = true;
 
@@ -24,6 +23,7 @@ lib.module config "wayland" false {
       MOZ_DBUS_REMOTE = "1";
       QT_QPA_PLATFORM = "wayland";
       QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
+      GTK_USE_PORTAL = "1";
     };
 
     programs.gpu-screen-recorder.enable = true;

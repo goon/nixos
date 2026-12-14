@@ -14,6 +14,7 @@ lib.module config "xdg" false {
     xdg.portal = {
       enable = true;
       xdgOpenUsePortal = true;
+      extraPortals = lib.mkForce [ pkgs.xdg-desktop-portal-hyprland ];
     };
   };
 
@@ -39,7 +40,6 @@ lib.module config "xdg" false {
           // lib.listToAttrs (
             (assoc apps.imageViewer [
               "image/png"
-              "image/svg+xml"
               "image/jpeg"
               "image/gif"
               "image/webp"
@@ -47,15 +47,23 @@ lib.module config "xdg" false {
             ++ (assoc apps.mediaPlayer [
               "audio/mpeg"
               "audio/flac"
-              "audio/vnd.wave"
+              "audio/wav"
               "audio/aac"
               "audio/ogg"
               "video/mp4"
-              "video/vnd.avi"
-              "video/matroska"
+              "video/x-msvideo"
+              "video/x-matroska"
               "video/webm"
+              "video/mpeg"
+              "video/ogg"
+              "video/3gpp"
+              "video/x-flv"
+              "video/mp2t"
+              "video/x-ms-wmv"
+              "video/x-m4v"
             ])
             ++ (assoc apps.browser [
+              "image/svg+xml"
               "text/html"
               "application/pdf"
               "application/json"

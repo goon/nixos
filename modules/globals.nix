@@ -60,7 +60,7 @@
     apps = {
       browser = lib.mkOption {
         type = lib.types.str;
-        default = "firefox.desktop";
+        default = "helium.desktop";
       };
       editor = lib.mkOption {
         type = lib.types.str;
@@ -68,15 +68,15 @@
       };
       imageViewer = lib.mkOption {
         type = lib.types.str;
-        default = "org.gnome.Loupe.desktop";
+        default = "ruhepl.desktop";
       };
       mediaPlayer = lib.mkOption {
         type = lib.types.str;
-        default = "org.gnome.Totem.desktop";
+        default = "ruhepl.desktop";
       };
       fileManager = lib.mkOption {
         type = lib.types.str;
-        default = "org.gnome.Nautilus.desktop";
+        default = "ruhefi.desktop";
       };
     };
   };

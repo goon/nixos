@@ -10,13 +10,18 @@ lib.module config "nixcord" false {
 
     programs.nixcord = {
       enable = true;
-      discord.enable = false;
-      vesktop.enable = true;
+      discord = {
+        enable = false;
+        phoenix = {
+          enable = true;
+          sunbird.enable = true;
+        };
+      };
       config = {
         useQuickCss = true;
         transparent = true;
         themeLinks = [ ];
-        enabledThemes = [ "yaks.css" ];
+        enabledThemes = [ "ruhe.css" ];
         plugins = {
           alwaysAnimate.enable = true;
           imageZoom.enable = true;

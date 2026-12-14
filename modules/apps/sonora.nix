@@ -11,7 +11,7 @@ lib.module config "sonora" false {
       enable = true;
       settings.appearance = {
         adaptive_theme = false;
-        theme = "yaks";
+        theme = "ruhe";
       };
     };
   };

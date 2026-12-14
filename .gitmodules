@@ -1,3 +1,0 @@
-[submodule "modules/session/yaks"]
-	path = modules/session/yaks
-	url = https://github.com/goon/yaks.git

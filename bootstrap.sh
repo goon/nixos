@@ -4,8 +4,8 @@
 # This script automates the hardware configuration and build process for a fresh install.
 # Usage:
 #   1. Boot into a fresh NixOS installation.
-#   2. Clone this repository: nix-shell -p git --run "git clone --recursive https://github.com/goon/nixos ~/.nixos"
-#   3. Run this script: cd ~/.nixos && ./scripts/bootstrap
+#   2. Clone this repository: nix-shell -p git --run "git clone https://github.com/goon/nixos ~/.nixos"
+#   3. Run this script: cd ~/.nixos && ./bootstrap.sh
 
 set -euo pipefail
 
@@ -47,9 +47,6 @@ info "Requesting sudo password."
 sudo -v
 
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
-
-info "Checking submodules..."
-nix-shell -p git --run "git submodule update --init --recursive"
 
 HOSTS=()
 for dir in hosts/*/; do
