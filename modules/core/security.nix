@@ -14,5 +14,8 @@ _: {
   };
   security.pam.services.login.enableGnomeKeyring = true;
   services.gnome.gnome-keyring.enable = true;
-  services.dbus.implementation = "broker";
+  services.dbus = {
+    enable = true;
+    implementation = "broker";
+  };
 }
