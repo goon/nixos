@@ -6,11 +6,8 @@
 {
   imports = [
     ./xdg.nix
-    ./gtk.nix
-    ./qt.nix
-    ./fonts.nix
+    ./style.nix
     ./greeter.nix
-    ./walls.nix
   ];
   config = lib.mkMerge [
     {
@@ -24,11 +21,14 @@
         XDG_SESSION_TYPE = "wayland";
         MOZ_DBUS_REMOTE = "1";
         QT_QPA_PLATFORM = "wayland";
+        QT_AUTO_SCREEN_SCALE_FACTOR = "1";
+        QT_SCALE_FACTOR = "1";
+        QT_FONT_DPI = "96";
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
         GTK_USE_PORTAL = "1";
-        XCURSOR_THEME = "Bibata-Modern-Ice";
-        XCURSOR_SIZE = "28";
       };
+
+      programs.dconf.enable = true;
 
       programs.gpu-screen-recorder.enable = true;
     }

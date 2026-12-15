@@ -20,7 +20,7 @@
     ];
   };
   home-manager.sharedModules = [
-    {
+    ({ config, ... }: {
       xdg = {
         enable = true;
         portal.enable = lib.mkForce false;
@@ -31,55 +31,38 @@
         };
         mimeApps = {
           enable = true;
-          defaultApplications =
-            let
-              inherit (globals) apps;
-              assoc = app: map (m: lib.nameValuePair m app);
-            in
-            {
-              "text/plain" = apps.editor;
-              "inode/directory" = apps.fileManager;
-            }
-            // lib.listToAttrs (
-              (assoc apps.imageViewer [
-                "image/png"
-                "image/jpeg"
-                "image/gif"
-                "image/webp"
-              ])
-              ++ (assoc apps.mediaPlayer [
-                "audio/mpeg"
-                "audio/flac"
-                "audio/wav"
-                "audio/aac"
-                "audio/ogg"
-                "video/mp4"
-                "video/x-msvideo"
-                "video/x-matroska"
-                "video/webm"
-                "video/mpeg"
-                "video/ogg"
-                "video/3gpp"
-                "video/x-flv"
-                "video/mp2t"
-                "video/x-ms-wmv"
-                "video/x-m4v"
-              ])
-              ++ (assoc apps.browser [
-                "image/svg+xml"
-                "text/html"
-                "application/pdf"
-                "application/json"
-                "application/xhtml+xml"
-                "x-scheme-handler/about"
-                "x-scheme-handler/chrome"
-                "x-scheme-handler/ftp"
-                "x-scheme-handler/http"
-                "x-scheme-handler/https"
-              ])
-            );
+          defaultApplications = {
+            "text/plain" = globals.apps.editor;
+            "inode/directory" = globals.apps.filemgr;
+            "image/*" = globals.apps.media;
+            "image/svg+xml" = globals.apps.browser;
+            "audio/*" = globals.apps.media;
+            "video/*" = globals.apps.media;
+            "text/html" = globals.apps.browser;
+            "application/pdf" = globals.apps.browser;
+            "application/json" = globals.apps.browser;
+            "application/xhtml+xml" = globals.apps.browser;
+            "x-scheme-handler/about" = globals.apps.browser;
+            "x-scheme-handler/chrome" = globals.apps.browser;
+            "x-scheme-handler/ftp" = globals.apps.browser;
+            "x-scheme-handler/http" = globals.apps.browser;
+            "x-scheme-handler/https" = globals.apps.browser;
+          };
         };
       };
-    }
+      xdg.configFile."gtk-3.0/bookmarks" = {
+        force = true;
+        text = ''
+          file://${globals.repo} Nix
+          file://${globals.paths.home}/Downloads Downloads
+          file://${globals.paths.home}/Pictures Pictures
+          file://${globals.paths.home}/Videos Videos
+          file://${config.xdg.configHome} Config
+          file://${config.xdg.cacheHome} Cache
+          file://${config.xdg.dataHome} Data
+          file://${config.xdg.stateHome} State
+        '';
+      };
+    })
   ];
 }

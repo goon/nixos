@@ -10,9 +10,8 @@
   apps = {
     browser = "helium.desktop";
     editor = "nvim.desktop";
-    imageViewer = "ruhepl.desktop";
-    mediaPlayer = "ruhepl.desktop";
-    fileManager = "ruhefi.desktop";
+    media = "ruhepl.desktop";
+    filemgr = "ruhefi.desktop";
   };
 
   paths.home = "/home/${username}";
