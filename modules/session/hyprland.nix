@@ -22,6 +22,8 @@
 
       xdg.configFile."hypr/config.lua".force = true;
 
+      home.pointerCursor.hyprcursor.enable = true;
+
       home.packages = with pkgs; [
         hyprpolkitagent
       ];
