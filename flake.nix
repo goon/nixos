@@ -23,6 +23,7 @@
     nixcord.url = "github:FlameFlag/nixcord";
     nixcord.inputs.nixpkgs.follows = "nixpkgs";
 
+    # No follows: sonora pins its own nixpkgs; overriding breaks its binary cache.
     sonora.url = "github:sonorahq/sonora";
 
     nix-craftapps.url = "github:olafkfreund/nix-craftapps";
@@ -33,6 +34,8 @@
 
     scripts.url = "github:goon/scripts";
     scripts.inputs.nixpkgs.follows = "nixpkgs";
+
+    walls.url = "github:goon/walls";
   };
 
   outputs =
@@ -42,20 +45,58 @@
       ...
     }:
     let
-      forge = import ./lib/forge.nix { inherit inputs nixpkgs; };
+      mkHost =
+        host: username:
+        let
+          repo = "/home/${username}/.nixos";
+          globals = import ./modules/globals.nix { inherit username repo; };
+        in
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = {
+            inherit
+              inputs
+              username
+              repo
+              globals
+              ;
+            inherit (nixpkgs) lib;
+          };
+          modules = [
+            inputs.home-manager.nixosModules.default
+            inputs.nix-flatpak.nixosModules.nix-flatpak
+            ./modules/core
+            ./hosts/${host}
+            {
+              nixpkgs.overlays = [ (import ./pkgs) ];
+              system.stateVersion = "25.11";
+              home-manager = {
+                useGlobalPkgs = true;
+                backupFileExtension = "backup";
+                extraSpecialArgs = {
+                  inherit
+                    inputs
+                    username
+                    repo
+                    globals
+                    ;
+                };
+                users.${username} = {
+                  home = {
+                    inherit username;
+                    stateVersion = "25.11";
+                    homeDirectory = globals.paths.home;
+                  };
+                };
+              };
+            }
+          ];
+        };
     in
     {
       nixosConfigurations = {
-        desktop = forge {
-          username = "michael";
-          stateVersion = "25.11";
-          host = "desktop";
-        };
-        sandbox = forge {
-          username = "virt";
-          stateVersion = "25.11";
-          host = "sandbox";
-        };
+        desktop = mkHost "desktop" "michael";
+        sandbox = mkHost "sandbox" "virt";
       };
 
       formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" ] (

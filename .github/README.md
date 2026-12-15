@@ -46,10 +46,9 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 - `flake.nix` & `flake.lock` — Define the entry points and locks dependencies. 
 - `hosts/` —  Contains host specific configuration.
 - `formatter.nix` — treefmt configuration.
-- `lib/` — Glue: `recursive.nix` builds the module catalogue, `forge.nix` assembles hosts.
 - `modules/` — Contains nix and home manager modules.
 - `bootstrap.sh` — Fresh-install script; run `./bootstrap.sh` from the repo root. Generic helper scripts (`cheat`, `colors`, `notify`) live in the separate `goon/scripts` repo, consumed here as a flake input.
-- `wallpapers/` — Collection of wallpapers for your viewing pleasure.
+- Wallpapers live in the separate `goon/walls` repo, consumed as a flake input and linked to `~/Pictures/walls`.
 
 ## Modules 
 
@@ -60,19 +59,19 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 
 ### Modules
 
-Each file under `modules/apps/`, `modules/session/` or `modules/hardware/` is a module returning a pair — a NixOS half and/or a Home Manager half, colocated in one file:
+Each file under `modules/apps/`, `modules/session/` or `modules/hardware/` is a plain NixOS module; its Home Manager half, if any, is colocated in the same file via `home-manager.sharedModules`:
 
 ```nix
 { pkgs, ... }:
 {
-  nixos.services.example.enable = true;
-  homeManager.programs.example.settings = { ... };
+  services.example.enable = true;
+  home-manager.sharedModules = [ { programs.example.settings = { ... }; } ];
 }
 ```
 
-`lib/recursive.nix` descends `modules/` and builds a catalogue keyed by module name (`modules.kitty`, `modules.hyprland`), enforcing unique names; each catalogue entry is translated to a plain NixOS module (its `homeManager` half registered via `home-manager.sharedModules`). `modules/core/` is always-on bedrock, imported by `lib/forge.nix` for every host. Modules coordinate through declared options rather than imports (e.g. Hyprland sets `wayland.enable`, declared by Wayland).
+Hosts import modules explicitly by path. `modules/core/` is always-on bedrock, imported for every host. Modules coordinate through declared options rather than imports (e.g. Hyprland sets `wayland.enable`, declared by Wayland).
 
-Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it enables by name, plus host-specific deltas. `lib/forge.nix` assembles each host from username, stateVersion and host name. Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
+Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it imports by path, plus host-specific deltas. `flake.nix`'s `mkHost` assembles each host from username and host name. Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
 
 ### Globals
 

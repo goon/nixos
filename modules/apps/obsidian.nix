@@ -3,7 +3,9 @@
   ...
 }:
 {
-  homeManager = _: {
-    home.packages = [ pkgs.obsidian ];
-  };
+  home-manager.sharedModules = [
+    (_: {
+      home.packages = [ pkgs.obsidian ];
+    })
+  ];
 }

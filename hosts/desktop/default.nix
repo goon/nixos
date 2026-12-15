@@ -1,33 +1,33 @@
-{ modules, ... }:
+{ ... }:
 {
   imports = [
     ./hardware-configuration.nix
 
-    modules.radeon
-    modules.monitors
-    modules.logitech
-    modules.wooting
+    ../../modules/hardware/radeon.nix
+    ../../modules/hardware/monitors.nix
+    ../../modules/hardware/logitech.nix
+    ../../modules/hardware/wooting.nix
 
-    modules.hyprland
+    ../../modules/session/hyprland.nix
 
-    modules.zed
-    modules.firefox
-    modules.helium
-    modules.flatpak
-    modules.gaming
-    modules.git
-    modules.gnome
-    modules.harbor
-    modules.kitty
-    modules.localsend
-    modules.nixcord
-    modules.nvf
-    modules.obsidian
-    modules.opencode
-    modules.herdr
-    modules.craft
-    modules.sonora
-    modules.starship
+    ../../modules/apps/zed.nix
+    ../../modules/apps/firefox.nix
+    ../../modules/apps/helium.nix
+    ../../modules/apps/flatpak.nix
+    ../../modules/apps/gaming.nix
+    ../../modules/apps/git.nix
+    ../../modules/apps/gnome.nix
+    ../../modules/apps/harbor.nix
+    ../../modules/apps/kitty.nix
+    ../../modules/apps/localsend.nix
+    ../../modules/apps/nixcord.nix
+    ../../modules/apps/nvf.nix
+    ../../modules/apps/obsidian.nix
+    ../../modules/apps/opencode.nix
+    ../../modules/apps/herdr.nix
+    ../../modules/apps/craft.nix
+    ../../modules/apps/sonora.nix
+    ../../modules/apps/starship.nix
   ];
 
   networking.hostName = "desktop";

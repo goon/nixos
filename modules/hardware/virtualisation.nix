@@ -1,12 +1,10 @@
 _: {
-  nixos = {
-    virtualisation.vmware.guest.enable = true;
+  virtualisation.vmware.guest.enable = true;
 
-    environment.sessionVariables = {
-      WLR_NO_HARDWARE_CURSORS = "1";
-      WLR_RENDERER_ALLOW_SOFTWARE = "1";
-      LIBGL_ALWAYS_SOFTWARE = "1";
-      GALLIUM_DRIVER = "llvmpipe";
-    };
+  environment.sessionVariables = {
+    WLR_NO_HARDWARE_CURSORS = "1";
+    WLR_RENDERER_ALLOW_SOFTWARE = "1";
+    LIBGL_ALWAYS_SOFTWARE = "1";
+    GALLIUM_DRIVER = "llvmpipe";
   };
 }

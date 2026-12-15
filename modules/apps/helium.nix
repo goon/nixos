@@ -4,24 +4,23 @@
   ...
 }:
 {
-  nixos = {
-
-    environment.etc."chromium/policies/managed/helium-theme.json" = {
-      text = "{}";
-      mode = "0664";
-      user = username;
-    };
-
-    environment.etc."chromium/policies/managed/helium-prefs.json".text = builtins.toJSON {
-      SystemTitleBarEnabled = true;
-      HomepageLocation = "https://duckduckgo.com/";
-      HomepageIsNewTabPage = false;
-      ShowHomeButton = true;
-      RestoreOnStartup = 4;
-      RestoreOnStartupURLs = [ "https://duckduckgo.com/" ];
-    };
+  environment.etc."chromium/policies/managed/helium-theme.json" = {
+    text = "{}";
+    mode = "0664";
+    user = username;
   };
-  homeManager = _: {
-    home.packages = [ pkgs.helium ];
+
+  environment.etc."chromium/policies/managed/helium-prefs.json".text = builtins.toJSON {
+    SystemTitleBarEnabled = true;
+    HomepageLocation = "https://duckduckgo.com/";
+    HomepageIsNewTabPage = false;
+    ShowHomeButton = true;
+    RestoreOnStartup = 4;
+    RestoreOnStartupURLs = [ "https://duckduckgo.com/" ];
   };
+  home-manager.sharedModules = [
+    (_: {
+      home.packages = [ pkgs.helium ];
+    })
+  ];
 }

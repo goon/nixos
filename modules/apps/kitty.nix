@@ -1,42 +1,44 @@
 _: {
-  homeManager = { globals, ... }: {
-    programs.kitty = {
-      enable = true;
-      settings = {
-        confirm_os_window_close = 0;
-        allow_remote_control = "yes";
-        listen_on = "unix:/tmp/kitty";
-        font_family = globals.userFonts.monospace;
-        font_size = "12";
-        cursor_shape = "block";
-        cursor_trail = 10;
-        cursor_trail_start_threshold = 0;
-        cursor_trail_decay = "0.01 0.05";
-        custom_shaders = "cursor-trail-blaze";
-        window_padding_width = "20";
-        resize_in_steps = "yes";
-        enabled_layouts = "tall";
-        tab_bar_edge = "top";
-        tab_bar_margin_height = "20 20";
-        tab_bar_style = "powerline";
-        tab_powerline_style = "round";
-        active_border_color = "none";
-        remember_window_size = "no";
-      };
+  home-manager.sharedModules = [
+    ({ globals, ... }: {
+      programs.kitty = {
+        enable = true;
+        settings = {
+          confirm_os_window_close = 0;
+          allow_remote_control = "yes";
+          listen_on = "unix:/tmp/kitty";
+          font_family = globals.userFonts.monospace;
+          font_size = "12";
+          cursor_shape = "block";
+          cursor_trail = 10;
+          cursor_trail_start_threshold = 0;
+          cursor_trail_decay = "0.01 0.05";
+          custom_shaders = "cursor-trail-blaze";
+          window_padding_width = "20";
+          resize_in_steps = "yes";
+          enabled_layouts = "tall";
+          tab_bar_edge = "top";
+          tab_bar_margin_height = "20 20";
+          tab_bar_style = "powerline";
+          tab_powerline_style = "round";
+          active_border_color = "none";
+          remember_window_size = "no";
+        };
 
-      keybindings = {
-        "ctrl+t" = "new_tab";
-        "ctrl+shift+q" = "close_tab";
-        "ctrl+shift+enter" = "new_window";
-        "ctrl+shift+w" = "close_window";
-        "ctrl+shift+]" = "next_window";
-        "ctrl+shift+[" = "previous_window";
-      };
+        keybindings = {
+          "ctrl+t" = "new_tab";
+          "ctrl+shift+q" = "close_tab";
+          "ctrl+shift+enter" = "new_window";
+          "ctrl+shift+w" = "close_window";
+          "ctrl+shift+]" = "next_window";
+          "ctrl+shift+[" = "previous_window";
+        };
 
-      extraConfig = ''
-        include ~/.cache/ruhe/themes/kitty.conf
-        symbol_map U+e000-U+e00a,U+ea60-U+ebeb,U+e0a0-U+e0c8,U+e0ca,U+e0cc-U+e0d4,U+e200-U+e2a9,U+e300-U+e3eb,U+e5fa-U+e6b1,U+e700-U+e7c5,U+f000-U+f2e0,U+f300-U+f372,U+f400-U+f532,U+f0001-U+f1af0 Symbols Nerd Font Mono
-      '';
-    };
-  };
+        extraConfig = ''
+          include ~/.cache/ruhe/themes/kitty.conf
+          symbol_map U+e000-U+e00a,U+ea60-U+ebeb,U+e0a0-U+e0c8,U+e0ca,U+e0cc-U+e0d4,U+e200-U+e2a9,U+e300-U+e3eb,U+e5fa-U+e6b1,U+e700-U+e7c5,U+f000-U+f2e0,U+f300-U+f372,U+f400-U+f532,U+f0001-U+f1af0 Symbols Nerd Font Mono
+        '';
+      };
+    })
+  ];
 }

@@ -310,11 +310,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1790822859,
-        "narHash": "sha256-69xHQhAeMAD2wDXO7T2pcOZIF9Sga2W+JkmY2a11Ops=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c59305bab2065cfecc4944690d9eedbb56f3a9fa",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -359,6 +359,7 @@
         "sonora": "sonora",
         "spicetify-nix": "spicetify-nix",
         "treefmt-nix": "treefmt-nix_2",
+        "walls": "walls",
         "xin": "xin"
       }
     },
@@ -500,6 +501,21 @@
         "type": "github"
       }
     },
+    "walls": {
+      "locked": {
+        "lastModified": 1797289635,
+        "narHash": "sha256-fIvJVlz4788n2gA0FXH9mABlcmQ9YUEuapulITBg9yc=",
+        "owner": "goon",
+        "repo": "walls",
+        "rev": "493fe50e2e0a22fb66896b38d1d60cad44458edc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "goon",
+        "repo": "walls",
+        "type": "github"
+      }
+    },
     "xin": {
       "inputs": {
         "nixpkgs": [
@@ -507,11 +523,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797276415,
-        "narHash": "sha256-AmNFwL4wr5va0KiFUhnT5fh3y78qzxdUktVX+MkJFrk=",
+        "lastModified": 1797284905,
+        "narHash": "sha256-sYhJU0q9OEjQ+RvXwn21WvKdRhn0noSSjEf7qyV4xJc=",
         "owner": "goon",
         "repo": "xin",
-        "rev": "d82d063e6491884165ac8fcd802d7d68dc1deb8b",
+        "rev": "018b68e5de34b22a39817cdc4db45b35db935ada",
         "type": "github"
       },
       "original": {

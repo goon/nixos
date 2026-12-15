@@ -1,22 +1,19 @@
 {
-  config,
   lib,
-  modules,
   pkgs,
   ...
 }:
 {
-  requires = with modules; [
-    xdg
-    gtk
-    qt
-    fonts
-    greeter
+  imports = [
+    ./xdg.nix
+    ./gtk.nix
+    ./qt.nix
+    ./fonts.nix
+    ./greeter.nix
+    ./walls.nix
   ];
-  nixos = {
-    options.wayland.enable = lib.mkEnableOption "Wayland session";
-    config = lib.mkIf config.wayland.enable {
-
+  config = lib.mkMerge [
+    {
       environment.sessionVariables = {
         NIXOS_OZONE_WL = "1";
         SDL_VIDEODRIVER = "wayland";
@@ -32,13 +29,17 @@
       };
 
       programs.gpu-screen-recorder.enable = true;
-    };
-  };
-  homeManager = {
-    home.packages = with pkgs; [
-      playerctl
-      libnotify
-      wl-clipboard
-    ];
-  };
+    }
+    {
+      home-manager.sharedModules = [
+        {
+          home.packages = with pkgs; [
+            playerctl
+            libnotify
+            wl-clipboard
+          ];
+        }
+      ];
+    }
+  ];
 }

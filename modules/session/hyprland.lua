@@ -101,12 +101,8 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("kitty -1 -e nvim"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("helium"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("obsidian"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty -1 --title float"))
--- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
--- hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
--- hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call equalizer toggle"))
--- hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("qs ipc call settings toggle"))
 
--- Ruhe (same binds as the commented-out Yaks ones above)
+-- Ruhe
 local ruhe = "ruhe"
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(ruhe .. " --ipc launcher"))
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(ruhe .. " --ipc wallpaper"))
@@ -117,8 +113,6 @@ hl.bind(mainMod .. " + CTRL + S", hl.dsp.window.move({ workspace = "special:scra
 
 -- Screenshot & Recording
 
--- hl.bind("Print", hl.dsp.exec_cmd("qs ipc call screenshot toggle"))
--- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("qs ipc call recording toggle"))
 hl.bind("Print", hl.dsp.exec_cmd(ruhe .. " --ipc screenshot"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(ruhe .. " --ipc recording"))
 
@@ -192,7 +186,7 @@ for _, match_criteria in ipairs(float_apps) do
         name = "float_" .. name_suffix,
         match = match_criteria,
         float = true,
-        size = { 1200, 800 },
+        size = { 1000, 600 },
         center = true,
     })
 end
@@ -213,8 +207,6 @@ hl.layer_rule({
     no_anim = true,
 })
 
--- The screenshot overlay draws its own scrim over the frozen frame, so a blur
--- behind it just smears the selection. Later rules win, so this is an override.
 hl.layer_rule({
     match = { namespace = "ruhe:screenshot" },
     blur = false,

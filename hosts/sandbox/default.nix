@@ -1,19 +1,19 @@
-{ modules, ... }:
+{ ... }:
 {
   imports = [
     ./hardware-configuration.nix
 
-    modules.monitors
-    modules.virtualisation
+    ../../modules/hardware/monitors.nix
+    ../../modules/hardware/virtualisation.nix
 
-    modules.hyprland
+    ../../modules/session/hyprland.nix
 
-    modules.firefox
-    modules.git
-    modules.kitty
-    modules.nvf
-    modules.starship
-    modules.yazi
+    ../../modules/apps/firefox.nix
+    ../../modules/apps/git.nix
+    ../../modules/apps/kitty.nix
+    ../../modules/apps/nvf.nix
+    ../../modules/apps/starship.nix
+    ../../modules/apps/yazi.nix
   ];
 
   networking.hostName = "sandbox";
