@@ -1,4 +1,6 @@
-{ globals, ... }: {
+{ globals, pkgs, ... }: {
+  home.packages = [ pkgs.nil ];
+
   programs.zed-editor = {
     enable = true;
     extensions = [
