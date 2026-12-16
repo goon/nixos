@@ -29,7 +29,7 @@ _: {
     ../../modules/home/hyprland
     ../../modules/home/kitty.nix
     ../../modules/home/nixcord.nix
-    ../../modules/home/nvf.nix
+    ../../modules/home/nv.nix
     ../../modules/home/ohmyposh.nix
     ../../modules/home/opencode.nix
     ../../modules/home/sonora.nix

@@ -31,22 +31,6 @@
         "type": "github"
       }
     },
-    "flake-compat_2": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1777699697,
-        "narHash": "sha256-Eg9b/rq/ECYwNwEXs5i9wHyhxNI0JrYx2srdI2uZMaQ=",
-        "ref": "refs/heads/main",
-        "rev": "382052b74656a369c5408822af3f2501e9b1af81",
-        "revCount": 94,
-        "type": "git",
-        "url": "https://git.lix.systems/lix-project/flake-compat.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.lix.systems/lix-project/flake-compat.git"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -130,21 +114,6 @@
         "owner": "nix-community",
         "ref": "release-26.11",
         "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "mnw": {
-      "locked": {
-        "lastModified": 1784154424,
-        "narHash": "sha256-HRn4O1X2ShYtbq5Egji72/aemyc2cIQicjRZD9hBqM8=",
-        "owner": "Gerg-L",
-        "repo": "mnw",
-        "rev": "0151d9fa87992cbeb67c86616fb9170dcec830b6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Gerg-L",
-        "repo": "mnw",
         "type": "github"
       }
     },
@@ -240,11 +209,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797443700,
-        "narHash": "sha256-NuzeaZNNU5TlGGa1tnKR/dIxowwOOvCAYOytctDJ3gM=",
+        "lastModified": 1797452277,
+        "narHash": "sha256-762qhMgg8JFaIoteP2cZquEand8Od1ZDcfSzq5sfdAI=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "e60ad1628b3abca5f0d21cc5406bcee533d6bf3c",
+        "rev": "2b1cadbbefcc8bb8706a5c7552401f219caff841",
         "type": "github"
       },
       "original": {
@@ -324,25 +293,23 @@
         "type": "github"
       }
     },
-    "nvf": {
+    "nv": {
       "inputs": {
-        "flake-compat": "flake-compat_2",
-        "mnw": "mnw",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797273963,
-        "narHash": "sha256-3Dmidua2s9TIK3s3KPqgClEgpk2yxJX/3nDbtM+xq3o=",
-        "owner": "NotAShelf",
-        "repo": "nvf",
-        "rev": "d9a575fc2465ee278242cc1a426a9bddb46cd66c",
+        "lastModified": 1797453369,
+        "narHash": "sha256-aTwt1B9UDUDImiBcO2WzbYkOysifCVInEdeGOi6gnms=",
+        "owner": "goon",
+        "repo": "nv",
+        "rev": "db2568394278363d008ecaf8641aff9cc7b10da6",
         "type": "github"
       },
       "original": {
-        "owner": "NotAShelf",
-        "repo": "nvf",
+        "owner": "goon",
+        "repo": "nv",
         "type": "github"
       }
     },
@@ -354,7 +321,7 @@
         "nix-gaming": "nix-gaming",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
-        "nvf": "nvf",
+        "nv": "nv",
         "scripts": "scripts",
         "sonora": "sonora",
         "treefmt-nix": "treefmt-nix_2",
@@ -410,11 +377,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797376064,
-        "narHash": "sha256-YCyxIKXHf0TOFZDHHduNJ00ZHOK449D3h9fmtpzvRrg=",
+        "lastModified": 1797448833,
+        "narHash": "sha256-d+s7iftRmLZiOtnWKJUJLEAGUXAxogZIuksjIjmMN+8=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "456f5df09a24521637c6b322bc4c9e8b269aaa18",
+        "rev": "589b77d14116081ccb223b1bd818c7ede99a3098",
         "type": "github"
       },
       "original": {

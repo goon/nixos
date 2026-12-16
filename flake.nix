@@ -14,9 +14,6 @@
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    nvf.url = "github:NotAShelf/nvf";
-    nvf.inputs.nixpkgs.follows = "nixpkgs";
-
     nixcord.url = "github:FlameFlag/nixcord";
     nixcord.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -33,6 +30,9 @@
     scripts.inputs.nixpkgs.follows = "nixpkgs";
 
     walls.url = "github:goon/walls";
+
+    nv.url = "github:goon/nv";
+    nv.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -77,7 +77,7 @@
                 sharedModules = [
                   inputs.walls.homeManagerModules.default
                   inputs.nixcord.homeModules.nixcord
-                  inputs.nvf.homeModules.default
+                  inputs.nv.homeManagerModules.default
                   inputs.sonora.homeManagerModules.default
                 ];
                 extraSpecialArgs = {
