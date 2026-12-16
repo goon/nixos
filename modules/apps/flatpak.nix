@@ -19,7 +19,7 @@ _: {
     overrides = {
       "com.usebottles.bottles" = {
         Context.filesystems = [
-          "/mnt/Rocket"
+          "/mnt/rocket"
           "xdg-data/Steam:ro"
         ];
         Environment = {
