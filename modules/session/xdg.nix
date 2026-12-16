@@ -27,7 +27,15 @@
         userDirs = {
           enable = true;
           createDirectories = true;
-          setSessionVariables = true;
+          setSessionVariables = false;
+          desktop = null;
+          documents = "${globals.paths.home}/documents";
+          download = "${globals.paths.home}/downloads";
+          music = null;
+          pictures = "${globals.paths.home}/pictures";
+          publicShare = null;
+          templates = null;
+          videos = "${globals.paths.home}/videos";
         };
         mimeApps = {
           enable = true;
@@ -54,9 +62,9 @@
         force = true;
         text = ''
           file://${globals.repo} Nix
-          file://${globals.paths.home}/Downloads Downloads
-          file://${globals.paths.home}/Pictures Pictures
-          file://${globals.paths.home}/Videos Videos
+          file://${globals.paths.home}/downloads Downloads
+          file://${globals.paths.home}/pictures Pictures
+          file://${globals.paths.home}/videos Videos
           file://${config.xdg.configHome} Config
           file://${config.xdg.cacheHome} Cache
           file://${config.xdg.dataHome} Data
