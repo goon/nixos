@@ -1,25 +1,11 @@
 {
   config,
-  globals,
   lib,
   pkgs,
   ...
 }:
-let
-  zshInits = pkgs.runCommand "zsh-init-scripts" { } ''
-    mkdir -p $out
-    ${lib.getExe pkgs.zoxide} init zsh > $out/zoxide.zsh
-    ${lib.getExe pkgs.direnv} hook zsh > $out/direnv.zsh
-  '';
-in
 {
   programs = {
-    fzf.enable = true;
-    zoxide = {
-      enable = true;
-      enableZshIntegration = false;
-    };
-
     zsh = {
       enable = true;
       dotDir = "${config.xdg.configHome}/zsh";
@@ -34,52 +20,32 @@ in
         zcompdump=''${ZDOTDIR:-$HOME}/.zcompdump
         [[ ! -s $zcompdump.zwc || $zcompdump -nt $zcompdump.zwc ]] && zcompile $zcompdump
       '';
-      initContent = lib.mkMerge [
-        (lib.mkOrder 600 ''
-          setopt prompt_sp
-          source /etc/zinputrc
-          eval "$(${pkgs.coreutils}/bin/dircolors -b)"
-          command_not_found_handler() { /run/current-system/sw/bin/command-not-found "$@"; }
-        '')
-        (lib.mkOrder 1000 ''
-          _clear_typed_ahead_echo() {
-            precmd_functions=(''${precmd_functions:#_clear_typed_ahead_echo})
-            print -rn $'\e[H\e[J'
-          }
-          precmd_functions+=(_clear_typed_ahead_echo)
-
-          source ${zshInits}/zoxide.zsh
-          source ${zshInits}/direnv.zsh
-          ZSH_AUTOSUGGEST_STRATEGY=(history)
-          ZSH_HIGHLIGHT_HIGHLIGHTERS=(main)
-          source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-          source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-        '')
-      ];
+      autosuggestion.enable = true;
+      syntaxHighlighting.enable = true;
+      setOptions = [ "prompt_sp" ];
+      initContent = lib.mkOrder 600 ''
+        source /etc/zinputrc
+        eval "$(${pkgs.coreutils}/bin/dircolors -b)"
+        command_not_found_handler() { /run/current-system/sw/bin/command-not-found "$@"; }
+      '';
+      shellAliases = {
+        cd = "z";
+        cdi = "zi";
+      };
     };
+
+    direnv = {
+      enable = true;
+      enableZshIntegration = true;
+      nix-direnv.enable = true;
+      silent = true;
+    };
+
+    fzf.enable = true;
+    zoxide.enable = true;
   };
 
-  home = {
-    shellAliases = {
-      ".." = "cd ..";
-      "..." = "cd ../..";
-      cd = "z";
-      cdi = "zi";
-      cat = "bat";
-      df = "duf";
-      find = "fd";
-      grep = "rg";
-      ls = "eza --git";
-      tree = "eza --tree";
-      rm = "rm -i";
-    };
-
-    sessionVariables = {
-      BROWSER = lib.removeSuffix ".desktop" globals.apps.browser;
-    };
-
-    sessionPath = [
-      "$HOME/.local/bin"
-    ];
-  };
+  home.sessionPath = [
+    "$HOME/.local/bin"
+  ];
 }
