@@ -3,7 +3,7 @@
 
   userFonts = {
     sansSerif = "Inter";
-    monospace = "JetBrains Mono";
+    monospace = "Kode Mono";
   };
 
   apps = {
