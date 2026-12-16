@@ -51,6 +51,7 @@ in
       {
         imports = [ inputs.walls.homeManagerModules.default ];
         walls.enable = true;
+        walls.directory = "${globals.paths.home}/pictures/walls";
 
         home.packages = with pkgs; [
           gtk3
