@@ -12,22 +12,25 @@ _: {
     ../../modules/apps/craft.nix
     ../../modules/apps/flatpak.nix
     ../../modules/apps/gaming.nix
-    ../../modules/apps/git.nix
     ../../modules/apps/gnome.nix
     ../../modules/apps/harbor.nix
     ../../modules/apps/helium.nix
     ../../modules/apps/herdr.nix
-    ../../modules/apps/kitty.nix
     ../../modules/apps/localsend.nix
-    ../../modules/apps/nixcord.nix
-    ../../modules/apps/nvf.nix
     ../../modules/apps/obsidian.nix
-    ../../modules/apps/ohmyposh.nix
-    ../../modules/apps/opencode.nix
-    ../../modules/apps/sonora.nix
-    ../../modules/apps/zed.nix
   ];
 
+  home-manager.sharedModules = [
+    ../../modules/home/git.nix
+    ../../modules/home/kitty.nix
+    ../../modules/home/nixcord.nix
+    ../../modules/home/nvf.nix
+    ../../modules/home/ohmyposh.nix
+    ../../modules/home/opencode.nix
+    ../../modules/home/sonora.nix
+    ../../modules/home/yazi.nix
+    ../../modules/home/zed.nix
+  ];
   networking.hostName = "desktop";
 
   fileSystems."/mnt/rocket" = {

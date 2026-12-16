@@ -7,13 +7,15 @@ _: {
 
     ../../modules/session/hyprland.nix
 
-    ../../modules/apps/git.nix
-    ../../modules/apps/kitty.nix
-    ../../modules/apps/nvf.nix
-    ../../modules/apps/ohmyposh.nix
-    ../../modules/apps/yazi.nix
   ];
 
+  home-manager.sharedModules = [
+    ../../modules/home/git.nix
+    ../../modules/home/kitty.nix
+    ../../modules/home/nvf.nix
+    ../../modules/home/ohmyposh.nix
+    ../../modules/home/yazi.nix
+  ];
   networking.hostName = "sandbox";
 
   nix.settings = {
