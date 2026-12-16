@@ -46,7 +46,8 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 - `flake.nix` & `flake.lock` — Define the entry points and locks dependencies. 
 - `hosts/` —  Contains host specific configuration.
 - `formatter.nix` — treefmt configuration.
-- `modules/` — Contains nix and home manager modules.
+- `modules/` — NixOS modules, grouped by category.
+- `modules/home/` — Home Manager modules (apps flat; compositors in per-compositor folders).
 - `bootstrap.sh` — Fresh-install script; run `./bootstrap.sh` from the repo root. Generic helper scripts (`cheat`, `colors`, `notify`) live in the separate `goon/scripts` repo, consumed here as a flake input.
 - Wallpapers live in the separate `goon/walls` repo, consumed as a flake input and linked to `~/pictures/walls`.
 
@@ -56,31 +57,49 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 - `modules/core` — Bedrock
 - `modules/hardware` — Hardware Configurations
 - `modules/session` — Environment Configurations
+- `modules/home` — Home Manager Modules
 
 ### Modules
 
-Most module files are plain NixOS modules with their Home Manager half, if any, colocated in the same file via `home-manager.users.${username}`:
+NixOS and Home Manager configure separate, unmixed layers: modules outside `modules/home/` are NixOS modules, while modules under `modules/home/` are plain Home Manager modules. Single-file applications live flat in `modules/home/`, compositors live in `modules/home/<compositor>/` alongside their config assets, and compositor modules activate via `osConfig.compositor`. System packages are installed through NixOS `environment.systemPackages`; Home Manager handles user-level dotfiles and session configuration such as program settings, XDG files, dconf, and user services (and HM program modules install their own configured packages where applicable).
 
 ```nix
-{ pkgs, username, ... }: {
-  services.example.enable = true;
-  home-manager.users.${username} = { programs.example.settings = { ... }; };
+# modules/apps/example.nix — NixOS
+{ pkgs, ... }: {
+  environment.systemPackages = [ pkgs.example ];
+}
+
+# modules/home/example.nix — Home Manager
+{ pkgs, ... }: {
+  programs.example.settings = { ... };
 }
 ```
 
-Hosts import modules explicitly by path; there is no automatic discovery. `modules/core/` is always-on bedrock, imported for every host by `flake.nix`'s `mkHost`. Modules coordinate through imports, not options — there are no custom options; e.g. `modules/session/hyprland.nix` imports `wayland.nix`.
+Hosts import modules explicitly by path; there is no automatic discovery. NixOS modules go in `imports`, Home Manager modules in `home-manager.sharedModules`:
+
+```nix
+{
+  imports = [ ../../modules/apps/example.nix ];
+  home-manager.sharedModules = [ ../../modules/home/example.nix ];
+}
+```
+
+Hosts enable a compositor by importing `modules/session/compositor.nix`; the `compositor` option defaults to `hyprland` and selects both its NixOS config and guarded Home Manager module under `modules/home/<compositor>/`.
+
+Home Manager is integrated as a NixOS module, so a single system switch activates both layers. `modules/core/` is always-on bedrock, imported for every host by `flake.nix`'s `mkHost`. Modules generally coordinate through imports rather than options; the `compositor` option in `modules/session/compositor.nix` (which imports `wayland.nix`) is the explicit exception.
 
 Conventions:
 
-- Argument sets on one line: `_: {` when nothing is needed, else `{ pkgs, ... }: {`. (`modules/core/shell.nix` is the exception: nixfmt expands its nested `let`.)
-- Home Manager half assigned to `home-manager.users.${username}` as a plain attrset when it needs no Home Manager arguments, else a one-line `{ config, ... }: {`. Either way it closes over the outer NixOS arguments (`pkgs`, `inputs`, …); modules touching Home Manager take `username` as an argument.
-- Import lists grouped (hardware/session/apps) and alphabetical within each group.
+- Argument sets on one line: `_: {` when nothing is needed, else `{ pkgs, ... }: {`. (`modules/home/zsh.nix` is the exception: nixfmt expands its nested `let`.)
+- Home Manager app modules live flat in `modules/home/`; compositor modules live in `modules/home/<compositor>/`. HM modules receive `pkgs`, `lib`, and `config` from Home Manager plus the extra arguments `inputs`, `globals`, `username`, and `repo` (and `osConfig` when integrated with NixOS); take only the arguments they use.
+- Each module belongs wholly to one layer — pure NixOS or pure Home Manager. Do not mix NixOS and HM config in one file or create mirrored NixOS/HM filename pairs; name files by concern. `modules/globals.nix` is shared plain data, not a module.
+- Import lists grouped (hardware/session/apps) and alphabetical within each group. Home Manager modules are listed alphabetically in `home-manager.sharedModules`.
 
 Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it imports by path, plus host-specific deltas. `flake.nix`'s `mkHost` assembles each host from a hostname and username (see the calls at the bottom of `flake.nix`). Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
 
 ### Globals
 
-Shared values (terminal, fonts, default apps) are defined centrally as a plain attrset in `modules/globals.nix` and passed to both NixOS and Home Manager modules as `globals` (unrelated to `vim.globals.*` inside `modules/apps/nvf.nix`).
+Shared values (terminal, fonts, default apps) are defined centrally as a plain attrset in `modules/globals.nix` and passed to both NixOS and Home Manager modules as `globals` (unrelated to `vim.globals.*` inside `modules/home/nvf.nix`).
 
 ## Formatting 
 
