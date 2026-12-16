@@ -21,6 +21,7 @@ _: {
   ];
 
   home-manager.sharedModules = [
+    ../../modules/home/btop.nix
     ../../modules/home/git.nix
     ../../modules/home/kitty.nix
     ../../modules/home/nixcord.nix
@@ -30,7 +31,10 @@ _: {
     ../../modules/home/sonora.nix
     ../../modules/home/yazi.nix
     ../../modules/home/zed.nix
+    ../../modules/home/zsh.nix
   ];
+
+
   networking.hostName = "desktop";
 
   fileSystems."/mnt/rocket" = {

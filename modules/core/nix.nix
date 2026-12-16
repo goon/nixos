@@ -1,23 +1,13 @@
 {
   pkgs,
   globals,
-  username,
   ...
 }:
 {
-  home-manager.users.${username} = {
-    home.packages = with pkgs; [
-      nil
-      nixd
-    ];
-
-    programs.direnv = {
-      enable = true;
-      enableZshIntegration = false;
-      nix-direnv.enable = true;
-      silent = true;
-    };
-  };
+  environment.systemPackages = with pkgs; [
+    nil
+    nixd
+  ];
 
   nixpkgs.config.allowUnfree = true;
 
@@ -42,6 +32,13 @@
   };
 
   programs = {
+    direnv = {
+      enable = true;
+      enableZshIntegration = false;
+      nix-direnv.enable = true;
+      silent = true;
+    };
+
     nh = {
       enable = true;
       flake = globals.repo;
