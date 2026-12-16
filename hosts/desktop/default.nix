@@ -10,7 +10,6 @@ _: {
     ../../modules/session/hyprland.nix
 
     ../../modules/apps/craft.nix
-    ../../modules/apps/firefox.nix
     ../../modules/apps/flatpak.nix
     ../../modules/apps/gaming.nix
     ../../modules/apps/git.nix

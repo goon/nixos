@@ -7,7 +7,6 @@ _: {
 
     ../../modules/session/hyprland.nix
 
-    ../../modules/apps/firefox.nix
     ../../modules/apps/git.nix
     ../../modules/apps/kitty.nix
     ../../modules/apps/nvf.nix
