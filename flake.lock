@@ -523,11 +523,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797388543,
-        "narHash": "sha256-hB71GJLfUzOvNB0LPrvhkQNDLMeKDcHjXk7kUtk7LbQ=",
+        "lastModified": 1797399160,
+        "narHash": "sha256-U7WgSHjRN18YQcblucyBVkoSnpu2s4RpT+qZa0EldVs=",
         "owner": "goon",
         "repo": "xin",
-        "rev": "8d903153efa8339a0ef965a33dad30e07dc6587f",
+        "rev": "8e04ed74b824b507a90191388b9b1f5ae3fa11c8",
         "type": "github"
       },
       "original": {
