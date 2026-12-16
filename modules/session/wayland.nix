@@ -1,17 +1,29 @@
 {
   lib,
   pkgs,
-  username,
   ...
 }:
 {
   imports = [
-    ./xdg.nix
-    ./style.nix
-    ./greeter.nix
+    ./fonts.nix
+    ./mime.nix
   ];
+
   config = lib.mkMerge [
     {
+      security.pam.services.ly.enableGnomeKeyring = true;
+
+      services.displayManager.ly = {
+        enable = true;
+        settings = {
+          animate = true;
+          animation = "colormix";
+          bg = 0;
+          fg = 7;
+          tty = 1;
+        };
+      };
+
       environment.sessionVariables = {
         NIXOS_OZONE_WL = "1";
         SDL_VIDEODRIVER = "wayland";
@@ -27,20 +39,20 @@
         QT_FONT_DPI = "96";
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
         GTK_USE_PORTAL = "1";
+        XCURSOR_THEME = "Bibata-Modern-Ice";
+        XCURSOR_SIZE = "28";
       };
 
       programs.dconf.enable = true;
 
+      # PACKAGE INTO RUHE
       programs.gpu-screen-recorder.enable = true;
-    }
-    {
-      home-manager.users.${username} = {
-        home.packages = with pkgs; [
-          playerctl
-          libnotify
-          wl-clipboard
-        ];
-      };
+
+      environment.systemPackages = with pkgs; [
+        playerctl
+        libnotify
+        wl-clipboard
+      ];
     }
   ];
 }

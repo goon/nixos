@@ -7,7 +7,7 @@ _: {
     ../../modules/hardware/logitech.nix
     ../../modules/hardware/wooting.nix
 
-    ../../modules/session/hyprland.nix
+    ../../modules/session/compositor.nix
 
     ../../modules/apps/craft.nix
     ../../modules/apps/flatpak.nix
@@ -23,17 +23,21 @@ _: {
   home-manager.sharedModules = [
     ../../modules/home/btop.nix
     ../../modules/home/git.nix
+    ../../modules/home/hyprland
     ../../modules/home/kitty.nix
     ../../modules/home/nixcord.nix
     ../../modules/home/nvf.nix
     ../../modules/home/ohmyposh.nix
     ../../modules/home/opencode.nix
     ../../modules/home/sonora.nix
+    ../../modules/home/style.nix
+    ../../modules/home/xdg.nix
     ../../modules/home/yazi.nix
     ../../modules/home/zed.nix
     ../../modules/home/zsh.nix
   ];
 
+  compositor = "hyprland";
 
   networking.hostName = "desktop";
 

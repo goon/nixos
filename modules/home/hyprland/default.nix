@@ -1,9 +1,5 @@
-{ username, ... }: {
-  imports = [ ./wayland.nix ];
-  programs.hyprland = {
-    enable = true;
-  };
-  home-manager.users.${username} = {
+{ lib, osConfig, ... }: {
+  config = lib.mkIf (osConfig.compositor == "hyprland") {
     wayland.windowManager.hyprland = {
       enable = true;
       configType = "lua";

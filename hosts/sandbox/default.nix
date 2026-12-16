@@ -5,15 +5,18 @@ _: {
     ../../modules/hardware/monitors.nix
     ../../modules/hardware/virtualisation.nix
 
-    ../../modules/session/hyprland.nix
+    ../../modules/session/compositor.nix
   ];
 
   home-manager.sharedModules = [
     ../../modules/home/btop.nix
     ../../modules/home/git.nix
+    ../../modules/home/hyprland
     ../../modules/home/kitty.nix
     ../../modules/home/nvf.nix
     ../../modules/home/ohmyposh.nix
+    ../../modules/home/style.nix
+    ../../modules/home/xdg.nix
     ../../modules/home/yazi.nix
     ../../modules/home/zsh.nix
   ];
