@@ -12,7 +12,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/footers/gray0_ctp_on_line.svg?sanitize=true" /></p>
 </div>
 
-Another **blazingly mid** nix configuration with an overengineered dendritic architecture built on **flakes** and **home manager** with automatic module discovery, powered by **Hyprland**, and held together by hopes, dreams and vibes.
+Another **blazingly mid** nix configuration with an overengineered dendritic architecture built on **flakes** and **home manager** , powered by **Hyprland**, and held together by hopes, dreams and vibes.
 
 > [!CAUTION]
 > This configuration is shared for reference and inspiration, **NOT** adoption.
@@ -59,23 +59,28 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 
 ### Modules
 
-Each file under `modules/apps/`, `modules/session/` or `modules/hardware/` is a plain NixOS module; its Home Manager half, if any, is colocated in the same file via `home-manager.sharedModules`:
+Most module files are plain NixOS modules with their Home Manager half, if any, colocated in the same file via `home-manager.sharedModules`:
 
 ```nix
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   services.example.enable = true;
   home-manager.sharedModules = [ { programs.example.settings = { ... }; } ];
 }
 ```
 
-Hosts import modules explicitly by path. `modules/core/` is always-on bedrock, imported for every host. Modules coordinate through declared options rather than imports (e.g. Hyprland sets `wayland.enable`, declared by Wayland).
+Hosts import modules explicitly by path; there is no automatic discovery. `modules/core/` is always-on bedrock, imported for every host by `flake.nix`'s `mkHost`. Modules coordinate through imports, not options — there are no custom options; e.g. `modules/session/hyprland.nix` imports `wayland.nix`.
 
-Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it imports by path, plus host-specific deltas. `flake.nix`'s `mkHost` assembles each host from username and host name. Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
+Conventions:
+
+- Argument sets on one line: `_: {` when nothing is needed, else `{ pkgs, ... }: {`. (`modules/core/shell.nix` is the exception: nixfmt expands its nested `let`.)
+- Home Manager fragment as a plain attrset when it needs no Home Manager arguments, else a one-line `({ config, ... }: {`. Either way it closes over the outer NixOS arguments (`pkgs`, `inputs`, …).
+- Import lists grouped (hardware/session/apps) and alphabetical within each group.
+
+Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it imports by path, plus host-specific deltas. `flake.nix`'s `mkHost` assembles each host from a hostname and username (see the calls at the bottom of `flake.nix`). Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
 
 ### Globals
 
-Shared values (terminal, fonts, default apps) are defined centrally as a plain attrset in `modules/globals.nix` and passed to both NixOS and Home Manager modules as `globals`.
+Shared values (terminal, fonts, default apps) are defined centrally as a plain attrset in `modules/globals.nix` and passed to both NixOS and Home Manager modules as `globals` (unrelated to `vim.globals.*` inside `modules/apps/nvf.nix`).
 
 ## Formatting 
 
@@ -95,7 +100,7 @@ The formatter module at `formatter.nix` is passed through `treefmt-nix`'s `evalM
 > [!CAUTION]
 > The configuration expects the flake to live in `$HOME/.nixos`.
 >
-> Your username and the location of the flake per host can be modified inside of `hosts/vars.nix`.
+> Your username and hostname per host are the `mkHost` calls at the bottom of `flake.nix`; shared values are built in `modules/globals.nix`.
 >
 >**Forgetting to update these values will result in a broken configuration.**
 
