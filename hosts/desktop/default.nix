@@ -34,13 +34,14 @@ _: {
     ../../modules/home/opencode.nix
     ../../modules/home/sonora.nix
     ../../modules/home/style.nix
+    ../../modules/home/umbriel
     ../../modules/home/xdg.nix
     ../../modules/home/yazi.nix
     ../../modules/home/zed.nix
     ../../modules/home/zsh.nix
   ];
 
-  compositor = "hyprland";
+  compositor = "umbriel";
 
   networking.hostName = "desktop";
 

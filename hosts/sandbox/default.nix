@@ -18,6 +18,7 @@ _: {
     ../../modules/home/nvf.nix
     ../../modules/home/ohmyposh.nix
     ../../modules/home/style.nix
+    ../../modules/home/umbriel
     ../../modules/home/xdg.nix
     ../../modules/home/yazi.nix
     ../../modules/home/zsh.nix

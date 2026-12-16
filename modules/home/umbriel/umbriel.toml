@@ -1,0 +1,243 @@
+[general]
+autostart = [
+  "ruhe",
+  "sonora",
+  "discord-phoenix",
+  "kitty -1 --start-as=hidden",
+]
+
+[output.DP-3]
+mode = "3440x1440@165"
+position = [ 0, 0 ]
+scale = 1
+
+[input.keyboard]
+layout = "gb"
+numlock_toggle = true
+repeat_delay = 200
+repeat_rate = 35
+
+[input.mouse]
+accel_profile = "flat"
+
+[layout]
+mode = "scrolling"
+gap = 5
+extent_presets = [ 0.333, 0.5, 0.667 ]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+[layout.struts]
+left = 5
+right = 5
+top = 5
+bottom = 5
+
+[appearance]
+border_width = 1
+corner_radius = 5
+
+[appearance.blur]
+enabled = true
+radius = 3
+passes = 4
+
+[appearance.shadow]
+enabled = true
+
+[colors]
+shadow = "#121212EE"
+
+[colors.border]
+focused = "#707389FF"
+unfocused = "#252535FF"
+
+[animation]
+enabled = true
+
+[animation.beziers]
+Settle = [ 0.18, 0.86, 0.24, 1.0 ]
+Bloom = [ 0.16, 1.12, 0.24, 1.0 ]
+quick = [ 0.15, 0.0, 0.1, 1.0 ]
+easeOutQuint = [ 0.23, 1.0, 0.32, 1.0 ]
+almostLinear = [ 0.5, 0.5, 0.75, 1.0 ]
+
+[animation.windows_in]
+style = "popin"
+scale = 0.78
+curve = "Bloom"
+duration_ms = 300
+
+[animation.windows_out]
+style = "popin"
+scale = 0.86
+curve = "Settle"
+duration_ms = 300
+
+[animation.windows_move]
+curve = "Settle"
+duration_ms = 300
+
+[animation.windows_resize]
+curve = "Settle"
+duration_ms = 300
+
+[animation.border]
+curve = "quick"
+duration_ms = 350
+
+[animation.layers]
+curve = "easeOutQuint"
+duration_ms = 180
+
+[animation.workspaces]
+style = "slide"
+curve = "easeOutQuint"
+duration_ms = 280
+
+[animation.scratchpad]
+curve = "Settle"
+duration_ms = 200
+
+[keybinds]
+"Mod+Return" = { action = "spawn kitty -1", repeat = false }
+"Mod+Space" = { action = "spawn ruhe --ipc launcher", repeat = false }
+"Mod+E" = { action = "spawn ruhefi", repeat = false }
+"Mod+N" = { action = "spawn kitty -1 -e nvim", repeat = false }
+"Mod+B" = { action = "spawn helium", repeat = false }
+"Mod+M" = { action = "spawn obsidian", repeat = false }
+"Mod+T" = { action = "spawn-floating kitty -1 --title float", repeat = false }
+
+"Mod+G" = "spawn ruhe --ipc wallpaper"
+"Mod+A" = "spawn ruhe --ipc equalizer"
+"Mod+Z" = "spawn ruhe --ipc settings"
+
+"Print" = { action = "spawn ruhe --ipc screenshot", repeat = false }
+"Mod+R" = { action = "spawn ruhe --ipc recording", repeat = false }
+
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.0", allow_when_locked = true, repeat = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", allow_when_locked = true, repeat = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl set +10%", allow_when_locked = true, repeat = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl set 10%-", allow_when_locked = true, repeat = true }
+
+"Mod+X" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Shift+M" = { action = "window-minimize", repeat = false }
+"Mod+Ctrl+M" = { action = "window-restore-minimized", repeat = false }
+
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Ctrl+H" = "window-swap-left"
+"Mod+Ctrl+J" = "window-swap-down"
+"Mod+Ctrl+K" = "window-swap-up"
+"Mod+Ctrl+L" = "window-swap-right"
+"Mod+Ctrl+Left" = "window-swap-left"
+"Mod+Ctrl+Down" = "window-swap-down"
+"Mod+Ctrl+Up" = "window-swap-up"
+"Mod+Ctrl+Right" = "window-swap-right"
+"Mod+Alt+H" = "layout-scroll-left"
+"Mod+Alt+L" = "layout-scroll-right"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Alt+R" = "window-cycle-primary-extent"
+"Mod+Alt+M" = "workspace-set-layout toggle scrolling dwindle master stacking"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+F1" = "window-focus-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Ctrl+1" = "window-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "window-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "window-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "window-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "window-move-to-workspace --index 5"
+
+"Mod+S" = { action = "scratchpad-toggle scratchpad", repeat = false }
+"Mod+Ctrl+S" = { action = "window-move-to-scratchpad scratchpad", repeat = false }
+
+"Mod+Tab" = "workspace-focus-last"
+"Mod+Escape" = "session-quit"
+"Ctrl+Alt+Delete" = "session-quit"
+"Ctrl+Shift+F11" = { action = "spawn systemctl reboot", repeat = false }
+"Ctrl+Shift+F12" = { action = "spawn systemctl poweroff", repeat = false }
+
+[[window_rule]]
+blur = true
+opacity = 0.95
+
+[[window_rule]]
+match.title = "^float$"
+default_floating = true
+default_floating_size_px = { width = 1000, height = 600 }
+
+[[window_rule]]
+match.title = "^Picture-in-[Pp]icture$"
+default_floating = true
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.app_id = "^(com\\.discord\\.libdiscord|sonora)$"
+default_scratchpad = "scratchpad"
+
+[[layer_rule]]
+match.namespace = "^ruhe.*$"
+blur = true
+blur_ignore_alpha = 0.5
+
+[[layer_rule]]
+match.namespace = "^ruhe:screenshot$"
+blur = false
+
+[[scratchpad]]
+name = "scratchpad"
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
