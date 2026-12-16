@@ -23,9 +23,9 @@ _: {
     ../../modules/apps/nixcord.nix
     ../../modules/apps/nvf.nix
     ../../modules/apps/obsidian.nix
+    ../../modules/apps/ohmyposh.nix
     ../../modules/apps/opencode.nix
     ../../modules/apps/sonora.nix
-    ../../modules/apps/starship.nix
     ../../modules/apps/zed.nix
   ];
 

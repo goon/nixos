@@ -11,7 +11,7 @@ _: {
     ../../modules/apps/git.nix
     ../../modules/apps/kitty.nix
     ../../modules/apps/nvf.nix
-    ../../modules/apps/starship.nix
+    ../../modules/apps/ohmyposh.nix
     ../../modules/apps/yazi.nix
   ];
 
