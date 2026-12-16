@@ -7,6 +7,7 @@ _: {
       animation = "colormix";
       bg = 0;
       fg = 7;
+      tty = 1;
     };
   };
 }
