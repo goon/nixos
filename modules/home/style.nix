@@ -1,14 +1,14 @@
 {
   config,
   globals,
-  inputs,
   pkgs,
   ...
 }:
 {
-  imports = [ inputs.walls.homeManagerModules.default ];
-  walls.enable = true;
-  walls.directory = "${globals.paths.home}/pictures/walls";
+  walls = {
+    enable = true;
+    directory = "${globals.paths.home}/pictures/walls";
+  };
 
   gtk = {
     enable = true;

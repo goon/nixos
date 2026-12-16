@@ -1,5 +1,4 @@
-{ inputs, ... }: {
-  imports = [ inputs.nvf.homeModules.default ];
+_: {
   programs.nvf = {
     enable = true;
     defaultEditor = true;

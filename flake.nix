@@ -66,11 +66,20 @@
             ./modules/core
             ./hosts/${host}
             {
-              nixpkgs.overlays = [ (import ./pkgs) ];
+              nixpkgs.overlays = [
+                (import ./pkgs)
+                inputs.scripts.overlays.default
+              ];
               system.stateVersion = "25.11";
               home-manager = {
                 useGlobalPkgs = true;
                 backupFileExtension = "backup";
+                sharedModules = [
+                  inputs.walls.homeManagerModules.default
+                  inputs.nixcord.homeModules.nixcord
+                  inputs.nvf.homeModules.default
+                  inputs.sonora.homeManagerModules.default
+                ];
                 extraSpecialArgs = {
                   inherit
                     inputs

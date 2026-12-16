@@ -1,5 +1,4 @@
-{ inputs, ... }: {
-  imports = [ inputs.sonora.homeManagerModules.default ];
+_: {
   programs.sonora = {
     enable = true;
     settings.appearance = {

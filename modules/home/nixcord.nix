@@ -1,6 +1,4 @@
-{ inputs, ... }: {
-  imports = [ inputs.nixcord.homeModules.nixcord ];
-
+_: {
   programs.nixcord = {
     enable = true;
     discord = {
