@@ -28,10 +28,6 @@
     man.enable = false;
   };
 
-  environment.systemPackages = [
-    inputs.xin.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
-
   nix = {
     channel.enable = false;
     gc.automatic = false;

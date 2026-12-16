@@ -14,5 +14,6 @@
     ./shell.nix
     ./substituters.nix
     ./user.nix
+    ./xin.nix
   ];
 }
