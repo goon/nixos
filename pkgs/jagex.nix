@@ -12,7 +12,7 @@ let
 
   src = fetchurl {
     url = "https://rs-launcher-updates.runescape.com/production/linux/x64/latest/jagex-launcher-beta-linux-x86_64.AppImage";
-    hash = "sha256-86ZSfIIwIvDHrBRIrZClpfUSKBasS3jMDjo/9nORmEs=";
+    hash = "sha256-T/EJk4LAKQk4/tK2vbScLZw0ApsWY+jDeM76a3/L/3g=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
