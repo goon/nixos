@@ -1,5 +1,4 @@
 {
-  pkgs,
   ...
 }:
 {
@@ -24,9 +23,7 @@
 
       home.pointerCursor.hyprcursor.enable = true;
 
-      home.packages = with pkgs; [
-        hyprpolkitagent
-      ];
+      services.hyprpolkitagent.enable = true;
     })
   ];
 }
