@@ -1,7 +1,5 @@
-{ pkgs, ... }: {
-  home-manager.sharedModules = [
-    {
-      home.packages = [ pkgs.obsidian ];
-    }
-  ];
+{ pkgs, username, ... }: {
+  home-manager.users.${username} = {
+    home.packages = [ pkgs.obsidian ];
+  };
 }

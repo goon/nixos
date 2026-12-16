@@ -1,19 +1,23 @@
-{ pkgs, globals, ... }: {
-  home-manager.sharedModules = [
-    {
-      home.packages = with pkgs; [
-        nil
-        nixd
-      ];
+{
+  pkgs,
+  globals,
+  username,
+  ...
+}:
+{
+  home-manager.users.${username} = {
+    home.packages = with pkgs; [
+      nil
+      nixd
+    ];
 
-      programs.direnv = {
-        enable = true;
-        enableZshIntegration = false;
-        nix-direnv.enable = true;
-        silent = true;
-      };
-    }
-  ];
+    programs.direnv = {
+      enable = true;
+      enableZshIntegration = false;
+      nix-direnv.enable = true;
+      silent = true;
+    };
+  };
 
   nixpkgs.config.allowUnfree = true;
 

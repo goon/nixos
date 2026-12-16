@@ -59,12 +59,12 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 
 ### Modules
 
-Most module files are plain NixOS modules with their Home Manager half, if any, colocated in the same file via `home-manager.sharedModules`:
+Most module files are plain NixOS modules with their Home Manager half, if any, colocated in the same file via `home-manager.users.${username}`:
 
 ```nix
-{ pkgs, ... }: {
+{ pkgs, username, ... }: {
   services.example.enable = true;
-  home-manager.sharedModules = [ { programs.example.settings = { ... }; } ];
+  home-manager.users.${username} = { programs.example.settings = { ... }; };
 }
 ```
 
@@ -73,7 +73,7 @@ Hosts import modules explicitly by path; there is no automatic discovery. `modul
 Conventions:
 
 - Argument sets on one line: `_: {` when nothing is needed, else `{ pkgs, ... }: {`. (`modules/core/shell.nix` is the exception: nixfmt expands its nested `let`.)
-- Home Manager fragment as a plain attrset when it needs no Home Manager arguments, else a one-line `({ config, ... }: {`. Either way it closes over the outer NixOS arguments (`pkgs`, `inputs`, …).
+- Home Manager half assigned to `home-manager.users.${username}` as a plain attrset when it needs no Home Manager arguments, else a one-line `{ config, ... }: {`. Either way it closes over the outer NixOS arguments (`pkgs`, `inputs`, …); modules touching Home Manager take `username` as an argument.
 - Import lists grouped (hardware/session/apps) and alphabetical within each group.
 
 Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it imports by path, plus host-specific deltas. `flake.nix`'s `mkHost` assembles each host from a hostname and username (see the calls at the bottom of `flake.nix`). Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.

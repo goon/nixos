@@ -1,28 +1,26 @@
-{ pkgs, ... }: {
-  home-manager.sharedModules = [
-    {
-      programs.opencode = {
-        enable = true;
-        extraPackages = [
-          pkgs.snip
-          pkgs.mcp-nixos
+{ pkgs, username, ... }: {
+  home-manager.users.${username} = {
+    programs.opencode = {
+      enable = true;
+      extraPackages = [
+        pkgs.snip
+        pkgs.mcp-nixos
+      ];
+      validateFiles.config = true;
+      settings = {
+        snapshots = false;
+        plugins = [
+          "@dietrichgebert/ponytail"
+          "opencode-snip@3.0.0"
         ];
-        validateFiles.config = true;
-        settings = {
-          snapshots = false;
-          plugins = [
-            "@dietrichgebert/ponytail"
-            "opencode-snip@3.0.0"
-          ];
-          default_agent = "plan";
-          mcp.servers = {
-            nixos = {
-              type = "local";
-              command = [ "${pkgs.mcp-nixos}/bin/mcp-nixos" ];
-            };
+        default_agent = "plan";
+        mcp.servers = {
+          nixos = {
+            type = "local";
+            command = [ "${pkgs.mcp-nixos}/bin/mcp-nixos" ];
           };
         };
       };
-    }
-  ];
+    };
+  };
 }

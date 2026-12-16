@@ -13,9 +13,7 @@
     RestoreOnStartup = 4;
     RestoreOnStartupURLs = [ "https://duckduckgo.com/" ];
   };
-  home-manager.sharedModules = [
-    {
-      home.packages = [ pkgs.helium ];
-    }
-  ];
+  home-manager.users.${username} = {
+    home.packages = [ pkgs.helium ];
+  };
 }

@@ -1,26 +1,24 @@
-_: {
+{ username, ... }: {
   imports = [ ./wayland.nix ];
   programs.hyprland = {
     enable = true;
   };
-  home-manager.sharedModules = [
-    {
-      wayland.windowManager.hyprland = {
-        enable = true;
-        configType = "lua";
-        package = null;
-        systemd.enable = true;
-        extraLuaFiles.config = {
-          content = ./hyprland.lua;
-          autoLoad = true;
-        };
+  home-manager.users.${username} = {
+    wayland.windowManager.hyprland = {
+      enable = true;
+      configType = "lua";
+      package = null;
+      systemd.enable = true;
+      extraLuaFiles.config = {
+        content = ./hyprland.lua;
+        autoLoad = true;
       };
+    };
 
-      xdg.configFile."hypr/config.lua".force = true;
+    xdg.configFile."hypr/config.lua".force = true;
 
-      home.pointerCursor.hyprcursor.enable = true;
+    home.pointerCursor.hyprcursor.enable = true;
 
-      services.hyprpolkitagent.enable = true;
-    }
-  ];
+    services.hyprpolkitagent.enable = true;
+  };
 }

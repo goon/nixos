@@ -2,6 +2,7 @@
   lib,
   pkgs,
   inputs,
+  username,
   ...
 }:
 {
@@ -45,12 +46,10 @@
       "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
     ];
   };
-  home-manager.sharedModules = [
-    {
-      home.packages = [
-        pkgs.jagex-launcher
-        pkgs.wfhelper
-      ];
-    }
-  ];
+  home-manager.users.${username} = {
+    home.packages = [
+      pkgs.jagex-launcher
+      pkgs.wfhelper
+    ];
+  };
 }

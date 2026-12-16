@@ -2,6 +2,7 @@
   pkgs,
   globals,
   inputs,
+  username,
   ...
 }:
 let
@@ -42,44 +43,42 @@ in
     XCURSOR_SIZE = toString style.cursorSize;
   };
 
-  home-manager.sharedModules = [
-    ({ globals, ... }: {
-      imports = [ inputs.walls.homeManagerModules.default ];
-      walls.enable = true;
-      walls.directory = "${globals.paths.home}/pictures/walls";
+  home-manager.users.${username} = { globals, ... }: {
+    imports = [ inputs.walls.homeManagerModules.default ];
+    walls.enable = true;
+    walls.directory = "${globals.paths.home}/pictures/walls";
 
-      home.packages = with pkgs; [
-        gtk3
-        adw-gtk3
-        papirus-icon-theme
-        bibata-cursors
-      ];
-      dconf.enable = true;
+    home.packages = with pkgs; [
+      gtk3
+      adw-gtk3
+      papirus-icon-theme
+      bibata-cursors
+    ];
+    dconf.enable = true;
 
-      home.pointerCursor = {
-        enable = true;
-        name = style.cursorName;
-        package = pkgs.bibata-cursors;
-        size = style.cursorSize;
-        gtk.enable = true;
-        x11.enable = true;
+    home.pointerCursor = {
+      enable = true;
+      name = style.cursorName;
+      package = pkgs.bibata-cursors;
+      size = style.cursorSize;
+      gtk.enable = true;
+      x11.enable = true;
+    };
+
+    dconf.settings = {
+      "org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        font-name = "${globals.userFonts.sansSerif} 11";
+        document-font-name = "${globals.userFonts.sansSerif} 11";
+        monospace-font-name = "${globals.userFonts.monospace} 11";
+        gtk-theme = style.gtkTheme;
+        icon-theme = style.iconTheme;
       };
+    };
 
-      dconf.settings = {
-        "org/gnome/desktop/interface" = {
-          color-scheme = "prefer-dark";
-          font-name = "${globals.userFonts.sansSerif} 11";
-          document-font-name = "${globals.userFonts.sansSerif} 11";
-          monospace-font-name = "${globals.userFonts.monospace} 11";
-          gtk-theme = style.gtkTheme;
-          icon-theme = style.iconTheme;
-        };
-      };
-
-      qt = {
-        enable = true;
-        platformTheme.name = "gtk3";
-      };
-    })
-  ];
+    qt = {
+      enable = true;
+      platformTheme.name = "gtk3";
+    };
+  };
 }

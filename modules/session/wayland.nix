@@ -1,4 +1,10 @@
-{ lib, pkgs, ... }: {
+{
+  lib,
+  pkgs,
+  username,
+  ...
+}:
+{
   imports = [
     ./xdg.nix
     ./style.nix
@@ -28,15 +34,13 @@
       programs.gpu-screen-recorder.enable = true;
     }
     {
-      home-manager.sharedModules = [
-        {
-          home.packages = with pkgs; [
-            playerctl
-            libnotify
-            wl-clipboard
-          ];
-        }
-      ];
+      home-manager.users.${username} = {
+        home.packages = with pkgs; [
+          playerctl
+          libnotify
+          wl-clipboard
+        ];
+      };
     }
   ];
 }
