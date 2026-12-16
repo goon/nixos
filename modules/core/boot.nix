@@ -13,7 +13,7 @@
     consoleLogLevel = 0;
     kernelParams = [
       "quiet"
-      "loglevel=3"
+      #  "loglevel=3"  # Doing anything, I dunno?
     ];
   };
 }
