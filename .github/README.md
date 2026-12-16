@@ -48,7 +48,7 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 - `formatter.nix` — treefmt configuration.
 - `modules/` — Contains nix and home manager modules.
 - `bootstrap.sh` — Fresh-install script; run `./bootstrap.sh` from the repo root. Generic helper scripts (`cheat`, `colors`, `notify`) live in the separate `goon/scripts` repo, consumed here as a flake input.
-- Wallpapers live in the separate `goon/walls` repo, consumed as a flake input and linked to `~/Pictures/walls`.
+- Wallpapers live in the separate `goon/walls` repo, consumed as a flake input and linked to `~/pictures/walls`.
 
 ## Modules 
 
