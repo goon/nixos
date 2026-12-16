@@ -97,11 +97,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797319809,
-        "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
+        "lastModified": 1797372053,
+        "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
+        "rev": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
         "type": "github"
       },
       "original": {
@@ -215,11 +215,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797166183,
-        "narHash": "sha256-GaWYMfcVfi9IghHdJFtsdjMk/FqCV9opAg2DL6s8OJE=",
+        "lastModified": 1797361552,
+        "narHash": "sha256-cRX7GR1Z70HBpO2ABOQju/XNsKGibqE2cecI7fdsTy8=",
         "owner": "fufexan",
         "repo": "nix-gaming",
-        "rev": "dc465bfbe0a8ddc4787e672879e8f4c2adece9f5",
+        "rev": "ef67718594d2fc14462c0b95039cd5b8640b96d1",
         "type": "github"
       },
       "original": {
@@ -240,11 +240,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797323320,
-        "narHash": "sha256-8qJqPrX1h8g39GrcanZT6fGuDvFNPUciTb8TzhPVaFg=",
+        "lastModified": 1797392147,
+        "narHash": "sha256-HtVuWJGzy3Y40F3jxrbk8mdGSw4kUMc7UCFvXxvBrlY=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "30e741a8dd6d9ea918a99f66389b17612e134145",
+        "rev": "9458239ed911e07618b8e0864ca4be4bcd3cb40c",
         "type": "github"
       },
       "original": {
@@ -411,11 +411,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797331918,
-        "narHash": "sha256-5Av+TzzWubr7pGD+89gE5mkH5tKLOILLg3umZLX7a7I=",
+        "lastModified": 1797376064,
+        "narHash": "sha256-YCyxIKXHf0TOFZDHHduNJ00ZHOK449D3h9fmtpzvRrg=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "3c6cbb6ee16e5fe2674bcf808d56c339cda8718b",
+        "rev": "456f5df09a24521637c6b322bc4c9e8b269aaa18",
         "type": "github"
       },
       "original": {
@@ -523,11 +523,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797284905,
-        "narHash": "sha256-sYhJU0q9OEjQ+RvXwn21WvKdRhn0noSSjEf7qyV4xJc=",
+        "lastModified": 1797388543,
+        "narHash": "sha256-hB71GJLfUzOvNB0LPrvhkQNDLMeKDcHjXk7kUtk7LbQ=",
         "owner": "goon",
         "repo": "xin",
-        "rev": "018b68e5de34b22a39817cdc4db45b35db935ada",
+        "rev": "8d903153efa8339a0ef965a33dad30e07dc6587f",
         "type": "github"
       },
       "original": {

@@ -64,6 +64,7 @@
           };
           modules = [
             inputs.home-manager.nixosModules.default
+            inputs.xin.nixosModules.default
             inputs.nix-flatpak.nixosModules.nix-flatpak
             ./modules/core
             ./hosts/${host}
