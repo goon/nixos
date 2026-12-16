@@ -13,7 +13,6 @@
     RestoreOnStartup = 4;
     RestoreOnStartupURLs = [ "https://duckduckgo.com/" ];
   };
-  home-manager.users.${username} = {
-    home.packages = [ pkgs.helium ];
-  };
+
+  environment.systemPackages = [ pkgs.helium ];
 }

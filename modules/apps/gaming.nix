@@ -2,7 +2,6 @@
   lib,
   pkgs,
   inputs,
-  username,
   ...
 }:
 {
@@ -16,6 +15,8 @@
     mangohud
     dualsensectl
     epic-games-launcher
+    jagex-launcher
+    wfhelper
   ];
 
   programs = {
@@ -44,12 +45,6 @@
     extra-substituters = [ "https://nix-gaming.cachix.org" ];
     extra-trusted-public-keys = [
       "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
-    ];
-  };
-  home-manager.users.${username} = {
-    home.packages = [
-      pkgs.jagex-launcher
-      pkgs.wfhelper
     ];
   };
 }

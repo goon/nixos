@@ -1,5 +1,3 @@
-{ pkgs, username, ... }: {
-  home-manager.users.${username} = {
-    home.packages = [ pkgs.harbor ];
-  };
+{ pkgs, ... }: {
+  environment.systemPackages = [ pkgs.harbor ];
 }
