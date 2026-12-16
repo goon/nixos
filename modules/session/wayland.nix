@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  globals,
   ...
 }:
 {
@@ -41,6 +42,8 @@
         GTK_USE_PORTAL = "1";
         XCURSOR_THEME = "Bibata-Modern-Ice";
         XCURSOR_SIZE = "28";
+        TERMINAL = globals.userTerminal;
+        BROWSER = lib.removeSuffix ".desktop" globals.apps.browser;
       };
 
       programs.dconf.enable = true;
