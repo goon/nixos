@@ -1,9 +1,4 @@
-{
-  pkgs,
-  username,
-  ...
-}:
-{
+{ pkgs, username, ... }: {
   environment.etc."chromium/policies/managed/helium-theme.json" = {
     text = "{}";
     mode = "0664";
@@ -19,8 +14,8 @@
     RestoreOnStartupURLs = [ "https://duckduckgo.com/" ];
   };
   home-manager.sharedModules = [
-    (_: {
+    {
       home.packages = [ pkgs.helium ];
-    })
+    }
   ];
 }

@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   imports = [
     ./hardware-configuration.nix
 
@@ -10,24 +9,24 @@
 
     ../../modules/session/hyprland.nix
 
-    ../../modules/apps/zed.nix
+    ../../modules/apps/craft.nix
     ../../modules/apps/firefox.nix
-    ../../modules/apps/helium.nix
     ../../modules/apps/flatpak.nix
     ../../modules/apps/gaming.nix
     ../../modules/apps/git.nix
     ../../modules/apps/gnome.nix
     ../../modules/apps/harbor.nix
+    ../../modules/apps/helium.nix
+    ../../modules/apps/herdr.nix
     ../../modules/apps/kitty.nix
     ../../modules/apps/localsend.nix
     ../../modules/apps/nixcord.nix
     ../../modules/apps/nvf.nix
     ../../modules/apps/obsidian.nix
     ../../modules/apps/opencode.nix
-    ../../modules/apps/herdr.nix
-    ../../modules/apps/craft.nix
     ../../modules/apps/sonora.nix
     ../../modules/apps/starship.nix
+    ../../modules/apps/zed.nix
   ];
 
   networking.hostName = "desktop";

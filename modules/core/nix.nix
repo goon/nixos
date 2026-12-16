@@ -1,12 +1,6 @@
-{
-  pkgs,
-  inputs,
-  globals,
-  ...
-}:
-{
+{ pkgs, globals, ... }: {
   home-manager.sharedModules = [
-    (_: {
+    {
       home.packages = with pkgs; [
         nil
         nixd
@@ -18,7 +12,7 @@
         nix-direnv.enable = true;
         silent = true;
       };
-    })
+    }
   ];
 
   nixpkgs.config.allowUnfree = true;

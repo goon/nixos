@@ -1,10 +1,6 @@
-{
-  pkgs,
-  ...
-}:
-{
+{ pkgs, ... }: {
   home-manager.sharedModules = [
-    (_: {
+    {
       programs.opencode = {
         enable = true;
         extraPackages = [
@@ -27,6 +23,6 @@
           };
         };
       };
-    })
+    }
   ];
 }

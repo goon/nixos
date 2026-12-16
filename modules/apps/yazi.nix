@@ -1,9 +1,4 @@
-{
-  pkgs,
-  globals,
-  ...
-}:
-{
+{ pkgs, globals, ... }: {
   home-manager.sharedModules = [
     {
       home.packages = [ pkgs.trash-cli ];

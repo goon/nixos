@@ -1,13 +1,10 @@
-{
-  ...
-}:
-{
+_: {
   imports = [ ./wayland.nix ];
   programs.hyprland = {
     enable = true;
   };
   home-manager.sharedModules = [
-    (_: {
+    {
       wayland.windowManager.hyprland = {
         enable = true;
         configType = "lua";
@@ -24,6 +21,6 @@
       home.pointerCursor.hyprcursor.enable = true;
 
       services.hyprpolkitagent.enable = true;
-    })
+    }
   ];
 }

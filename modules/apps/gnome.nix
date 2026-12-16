@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
+{ pkgs, ... }: {
   services = {
     #devmon.enable = true; # automount daemon (not gnome rel.)
     #    accounts-daemon.enable = true;

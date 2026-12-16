@@ -46,11 +46,11 @@
     ];
   };
   home-manager.sharedModules = [
-    (_: {
+    {
       home.packages = [
         pkgs.jagex-launcher
         pkgs.wfhelper
       ];
-    })
+    }
   ];
 }

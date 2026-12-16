@@ -1,8 +1,4 @@
-{
-  inputs,
-  ...
-}:
-{
+{ inputs, ... }: {
   home-manager.sharedModules = [
     {
       imports = [ inputs.nvf.homeModules.default ];

@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
+{ pkgs, ... }: {
   boot.initrd.kernelModules = [ "amdgpu" ];
   boot.kernelModules = [ "i2c_dev" ];
 

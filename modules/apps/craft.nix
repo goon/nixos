@@ -1,8 +1,4 @@
-{
-  inputs,
-  ...
-}:
-{
+{ inputs, ... }: {
   imports = [ inputs.nix-craftapps.nixosModules.default ];
   programs.craftapps = {
     enable = true;

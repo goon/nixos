@@ -1,5 +1,4 @@
-{ username, repo }:
-{
+{ username, repo }: {
   userTerminal = "kitty";
 
   userFonts = {
