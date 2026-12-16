@@ -97,11 +97,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797372053,
-        "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -155,11 +155,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797312754,
-        "narHash": "sha256-xiBxnZHkew4VpC5ceWJKN/ZgvT9wkDwNs4VwVe7q8as=",
+        "lastModified": 1797398692,
+        "narHash": "sha256-BrEMwI2vrvTpMm1WaH8Pns99AVCfyKi1mPxut7lyihM=",
         "owner": "olafkfreund",
         "repo": "nix-craftapps",
-        "rev": "9edb4e47ef5ed99f71961d4b377125bc0515bcf6",
+        "rev": "d927648763c8b35da6ae14e12b8ac02d6730bcf9",
         "type": "github"
       },
       "original": {
@@ -240,11 +240,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797392147,
-        "narHash": "sha256-HtVuWJGzy3Y40F3jxrbk8mdGSw4kUMc7UCFvXxvBrlY=",
+        "lastModified": 1797432900,
+        "narHash": "sha256-zxa/2XFQbFxmaNYkxph1dbD2yDmrCaVqgedBNmbM+8k=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "9458239ed911e07618b8e0864ca4be4bcd3cb40c",
+        "rev": "c353d98e207b4fa92195898668956142b60e91e5",
         "type": "github"
       },
       "original": {
@@ -255,11 +255,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8=",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "lastModified": 1797333387,
+        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -390,11 +390,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797232097,
-        "narHash": "sha256-ZK0PClH8ePqRyWU996M7NwHz1ogF+9nK+oMVbjFK1bs=",
+        "lastModified": 1797436115,
+        "narHash": "sha256-f+AOfkANdbSDQOGVQnTDfUdCt28kBF9a6roj31x3LGU=",
         "owner": "goon",
         "repo": "scripts",
-        "rev": "6963972efdcfafc3f29cbcb5c8f6d823872b4b3e",
+        "rev": "1fecdd669e140f2a92356b60554e828d4b0e06b3",
         "type": "github"
       },
       "original": {
