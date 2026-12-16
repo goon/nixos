@@ -18,10 +18,13 @@ _: {
     ../../modules/apps/herdr.nix
     ../../modules/apps/localsend.nix
     ../../modules/apps/obsidian.nix
+    ../../modules/apps/proton.nix
+    ../../modules/apps/xin.nix
   ];
 
   home-manager.sharedModules = [
     ../../modules/home/btop.nix
+    ../../modules/home/cli.nix
     ../../modules/home/git.nix
     ../../modules/home/hyprland
     ../../modules/home/kitty.nix

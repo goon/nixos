@@ -6,10 +6,12 @@ _: {
     ../../modules/hardware/virtualisation.nix
 
     ../../modules/session/compositor.nix
+
+    ../../modules/apps/xin.nix
   ];
 
   home-manager.sharedModules = [
-    ../../modules/home/btop.nix
+    ../../modules/home/cli.nix
     ../../modules/home/git.nix
     ../../modules/home/hyprland
     ../../modules/home/kitty.nix
