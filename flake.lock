@@ -240,11 +240,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797432900,
-        "narHash": "sha256-zxa/2XFQbFxmaNYkxph1dbD2yDmrCaVqgedBNmbM+8k=",
+        "lastModified": 1797443700,
+        "narHash": "sha256-NuzeaZNNU5TlGGa1tnKR/dIxowwOOvCAYOytctDJ3gM=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "c353d98e207b4fa92195898668956142b60e91e5",
+        "rev": "e60ad1628b3abca5f0d21cc5406bcee533d6bf3c",
         "type": "github"
       },
       "original": {
@@ -486,11 +486,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797399160,
-        "narHash": "sha256-U7WgSHjRN18YQcblucyBVkoSnpu2s4RpT+qZa0EldVs=",
+        "lastModified": 1797445207,
+        "narHash": "sha256-o4e1IEp4mo/7oWqmhzhdJjchFzMThr9WWHNVrFB+JHE=",
         "owner": "goon",
         "repo": "xin",
-        "rev": "8e04ed74b824b507a90191388b9b1f5ae3fa11c8",
+        "rev": "af4a0de232721775ac1919daab47dc270d464373",
         "type": "github"
       },
       "original": {
