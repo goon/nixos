@@ -48,7 +48,7 @@
   home-manager.sharedModules = [
     (_: {
       home.packages = [
-        pkgs.jagex
+        pkgs.jagex-launcher
         pkgs.wfhelper
       ];
     })
