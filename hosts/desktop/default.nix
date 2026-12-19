@@ -19,6 +19,7 @@ _: {
     ../../modules/apps/localsend.nix
     ../../modules/apps/obsidian.nix
     ../../modules/apps/proton.nix
+    ../../modules/apps/vm.nix
     ../../modules/apps/xin.nix
   ];
 
