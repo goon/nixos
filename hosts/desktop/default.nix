@@ -6,6 +6,7 @@ _: {
     ../../modules/hardware/monitors.nix
     ../../modules/hardware/logitech.nix
     ../../modules/hardware/wooting.nix
+    ../../modules/hardware/zram.nix
 
     ../../modules/session/compositor.nix
 
