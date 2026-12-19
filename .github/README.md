@@ -12,7 +12,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/footers/gray0_ctp_on_line.svg?sanitize=true" /></p>
 </div>
 
-Another **blazingly mid** nix configuration with an overengineered dendritic architecture built on **flakes** and **home manager** , powered by **Hyprland**, and held together by hopes, dreams and vibes.
+Another **blazingly mid** nix configuration with an overengineered architecture built on **flakes** and **home manager** , powered by **Hyprland** (*or Umbriel*), and held together by hopes, dreams and vibes.
 
 > [!CAUTION]
 > This configuration is shared for reference and inspiration, **NOT** adoption.
