@@ -22,7 +22,6 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 > - The README and documentation will often be outdated.
 > - I provide **no guarantees** of stability or support.
 
-
 ## Table of Contents
 
 - [Screenshots](#screenshots)
@@ -44,24 +43,22 @@ Another **blazingly mid** nix configuration with an overengineered dendritic arc
 ## Structure 
 
 - `flake.nix` & `flake.lock` — Define the entry points and locks dependencies. 
-- `hosts/` —  Contains host specific configuration.
+- `hosts/` —  Host *dashboards* and per host specific configuration.
 - `formatter.nix` — treefmt configuration.
 - `modules/` — NixOS modules, grouped by category.
-- `modules/home/` — Home Manager modules (apps flat; compositors in per-compositor folders).
-- `bootstrap.sh` — Fresh-install script; run `./bootstrap.sh` from the repo root. Generic helper scripts (`cheat`, `colors`, `notify`) live in the separate `goon/scripts` repo, consumed here as a flake input.
-- Wallpapers live in the separate `goon/walls` repo, consumed as a flake input and linked to `~/pictures/walls`.
+- `modules/home/` — Home Manager modules.
 
 ## Modules 
 
 - `modules/apps` — Software Configurations
-- `modules/core` — Bedrock
+- `modules/core` — Bedrock (enabled by default on every machine)
 - `modules/hardware` — Hardware Configurations
 - `modules/session` — Environment Configurations
 - `modules/home` — Home Manager Modules
 
 ### Modules
 
-NixOS and Home Manager configure separate, unmixed layers: modules outside `modules/home/` are NixOS modules, while modules under `modules/home/` are plain Home Manager modules. Single-file applications live flat in `modules/home/`, compositors live in `modules/home/<compositor>/` alongside their config assets, and compositor modules activate via `osConfig.compositor`. System packages are installed through NixOS `environment.systemPackages`; Home Manager handles user-level dotfiles and session configuration such as program settings, XDG files, dconf, and user services (and HM program modules install their own configured packages where applicable).
+NixOS and Home Manager modules *never* mix: modules outside `modules/home/` are NixOS modules, while modules under `modules/home/` are plain home manager modules, compositors live in `modules/home/<compositor>/` alongside their config assets, and compositor modules activate via `osConfig.compositor` and are declared on each host dashboard. 
 
 ```nix
 # modules/apps/example.nix — NixOS
@@ -75,7 +72,7 @@ NixOS and Home Manager configure separate, unmixed layers: modules outside `modu
 }
 ```
 
-Hosts import modules explicitly by path; there is no automatic discovery. NixOS modules go in `imports`, Home Manager modules in `home-manager.sharedModules`:
+Hosts import modules explicitly by path; there is no automatic discovery. NixOS modules belong under `imports`, home manager modules in `home-manager.sharedModules`:
 
 ```nix
 {
@@ -84,20 +81,16 @@ Hosts import modules explicitly by path; there is no automatic discovery. NixOS 
 }
 ```
 
-Hosts enable a compositor by importing `modules/session/compositor.nix`; the `compositor` option defaults to `hyprland` and selects both its NixOS config and guarded Home Manager module under `modules/home/<compositor>/`.
-
 Home Manager is integrated as a NixOS module, so a single system switch activates both layers. `modules/core/` is always-on bedrock, imported for every host by `flake.nix`'s `mkHost`. Modules generally coordinate through imports rather than options; the `compositor` option in `modules/session/compositor.nix` (which imports `wayland.nix`) is the explicit exception.
 
 Conventions:
 
-- Argument sets on one line: `_: {` when nothing is needed, else `{ pkgs, ... }: {`. (`modules/home/zsh.nix` is the exception: nixfmt expands its nested `let`.)
-- Home Manager app modules live flat in `modules/home/`; compositor modules live in `modules/home/<compositor>/`. HM modules receive `pkgs`, `lib`, and `config` from Home Manager plus the extra arguments `inputs`, `globals`, `username`, and `repo` (and `osConfig` when integrated with NixOS); take only the arguments they use.
-- Each module belongs wholly to one layer — pure NixOS or pure Home Manager. Do not mix NixOS and HM config in one file or create mirrored NixOS/HM filename pairs; name files by concern. `modules/globals.nix` is shared plain data, not a module.
-- Import lists grouped (hardware/session/apps) and alphabetical within each group. Home Manager modules are listed alphabetically in `home-manager.sharedModules`.
+- Argument sets on one line: `_: {` when nothing is needed, else `{ pkgs, ... }: {`.
+- Each module belongs wholly to one layer — pure NixOS or pure home manager. They are never mixed, in one file or created as mirrored NixOS/HM pairs; files are named by concern. 
+- Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it imports by path, plus host-specific deltas. `flake.nix`'s `mkHost` assembles each host from a hostname and username (see the calls at the bottom of `flake.nix`). Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
+- Host dashboard import lists are grouped by category (hardware/session/apps) and alphabetical within each category. The home manager modules are listed alphabetically under `home-manager.sharedModules`.
 
-Hosts are the dashboards: `hosts/<hostname>/default.nix` lists the modules it imports by path, plus host-specific deltas. `flake.nix`'s `mkHost` assembles each host from a hostname and username (see the calls at the bottom of `flake.nix`). Custom packages in `pkgs/` are exposed by name through an overlay in `flake.nix`.
-
-### Globals
+### Globals — `globals.nix`
 
 Shared values (terminal, fonts, default apps) are defined centrally as a plain attrset in `modules/globals.nix` and passed to both NixOS and Home Manager modules as `globals` (unrelated to `vim.globals.*` inside `modules/home/nvf.nix`).
 
@@ -145,7 +138,7 @@ Both [hlissner](https://github.com/hlissner/dotfiles) and [fufexan](https://gith
 
 namishh — seniormatt — anotherhadi — vic — vimjoyer — mitchellh — gvolpe — librephoenix 
 
-Due to my dementia I may have missed many. Regardless, I am thankful. 
+Due to my dementia I may have missed many. Regardless, I am thankful.
 
 ## License 
 
