@@ -38,8 +38,9 @@ hl.config({
     decoration = {
         rounding = 5,
         rounding_power = 2,
-        active_opacity = 0.95,
-        inactive_opacity = 0.95,
+        active_opacity = 1,
+        inactive_opacity = 1,
+        dim_special = 0.85,
         blur = {
             enabled = true,
             size = 4,
@@ -109,8 +110,12 @@ hl.bind(mainMod .. " + CTRL + S", hl.dsp.window.move({ workspace = "special:scra
 
 -- Screenshot & Recording
 
-hl.bind("Print", hl.dsp.exec_cmd(ruhe .. " --ipc screenshot"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(ruhe .. " --ipc recording"))
+hl.bind("Print", hl.dsp.exec_cmd("ruheshot screenshot --no-annotate"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("ruheshot screenshot"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("ruheshot record"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("ruheshot record --gif"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("ruheshot ocr"))
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("ruheshot qr"))
 
 -- Power
 
