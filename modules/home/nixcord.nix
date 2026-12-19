@@ -5,7 +5,7 @@ _: {
       enable = false;
       phoenix = {
         enable = true;
-        sunbird.enable = true;
+        clientMod = "sunbird";
       };
     };
     config = {
@@ -13,10 +13,6 @@ _: {
       transparent = true;
       themeLinks = [ ];
       enabledThemes = [ "ruhe.css" ];
-      plugins = {
-        alwaysAnimate.enable = true;
-        imageZoom.enable = true;
-      };
     };
   };
 }
