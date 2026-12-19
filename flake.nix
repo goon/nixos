@@ -45,8 +45,7 @@
       mkHost =
         host: username:
         let
-          repo = "/home/${username}/.nixos";
-          globals = import ./modules/globals.nix { inherit username repo; };
+          globals = import ./modules/globals.nix { inherit username; };
         in
         nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
@@ -54,7 +53,6 @@
             inherit
               inputs
               username
-              repo
               globals
               ;
             inherit (nixpkgs) lib;
@@ -84,7 +82,6 @@
                   inherit
                     inputs
                     username
-                    repo
                     globals
                     ;
                 };

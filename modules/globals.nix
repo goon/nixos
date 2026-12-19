@@ -1,4 +1,4 @@
-{ username, repo }: {
+{ username }: {
   userTerminal = "kitty";
 
   userFonts = {
@@ -14,5 +14,5 @@
   };
 
   paths.home = "/home/${username}";
-  inherit repo;
+  paths.flake = "/home/${username}/.nixos";
 }
