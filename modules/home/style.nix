@@ -21,7 +21,7 @@
 
     iconTheme = {
       name = "Papirus";
-      package = pkgs.papirus-icon-theme;
+      package = pkgs.papirus-icon-theme.override { color = "white"; };
     };
 
     font = {
