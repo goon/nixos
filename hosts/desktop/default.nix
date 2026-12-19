@@ -36,6 +36,7 @@ _: {
     ../../modules/home/sonora.nix
     ../../modules/home/style.nix
     ../../modules/home/umbriel
+    ../../modules/home/voxtype.nix
     ../../modules/home/xdg.nix
     ../../modules/home/yazi.nix
     ../../modules/home/zed.nix

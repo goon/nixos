@@ -138,6 +138,10 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +10%"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"), { locked = true, repeating = true })
 
+-- Dictation (Voxtype push-to-talk)
+hl.bind("F1", hl.dsp.exec_cmd("voxtype record start"))
+hl.bind("F1", hl.dsp.exec_cmd("voxtype record stop"), { release = true })
+
 -- Window Management
 
 hl.bind(mainMod .. " + X", hl.dsp.window.close())

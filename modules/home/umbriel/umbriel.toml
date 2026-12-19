@@ -124,6 +124,8 @@ duration_ms = 200
 "Mod+Shift+T" = { action = "spawn ruheshot ocr", repeat = false }
 "Mod+Shift+Q" = { action = "spawn ruheshot qr", repeat = false }
 
+"F1" = { action = "spawn voxtype record start", release = "spawn voxtype record stop", repeat = false }
+
 "XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.0", allow_when_locked = true, repeat = true }
 "XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", allow_when_locked = true, repeat = true }
 "XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
