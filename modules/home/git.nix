@@ -18,6 +18,7 @@ _: {
         fetch.prune = true;
       };
     };
+    gh.enable = true;
     delta.enable = true;
     lazygit.enable = true;
   };
