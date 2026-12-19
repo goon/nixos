@@ -20,7 +20,10 @@
     (lib.mkIf (config.compositor == "hyprland") {
       programs.hyprland.enable = true;
 
-      xdg.portal.extraPortals = lib.mkForce [ pkgs.xdg-desktop-portal-hyprland ];
+      xdg.portal.extraPortals = lib.mkForce [
+        pkgs.xdg-desktop-portal-hyprland
+        pkgs.xdg-desktop-portal-gtk
+      ];
 
       xdg.portal.config.common.default = [
         "hyprland"
