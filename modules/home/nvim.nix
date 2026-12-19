@@ -1,5 +1,5 @@
 _: {
-  nv.enable = true;
+  nvimcfg.enable = true;
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";

@@ -293,23 +293,23 @@
         "type": "github"
       }
     },
-    "nv": {
+    "nvim": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797639491,
-        "narHash": "sha256-pphm1DL3CoB/Sgsj0UzAErLlM+5xbZ9pawW0u7JCvjE=",
+        "lastModified": 1797696227,
+        "narHash": "sha256-Kml9GdubORsqgdYiQVzirMwYaTFEP+8CRBnGoNbuwy8=",
         "owner": "goon",
-        "repo": "nv",
-        "rev": "3644995f531d1ac73b7ade7cfe163d53641e34bf",
+        "repo": "nvim.cfg",
+        "rev": "09c44a1cc3d77b54762254a7dae0bade49ecb306",
         "type": "github"
       },
       "original": {
         "owner": "goon",
-        "repo": "nv",
+        "repo": "nvim.cfg",
         "type": "github"
       }
     },
@@ -321,7 +321,7 @@
         "nix-gaming": "nix-gaming",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
-        "nv": "nv",
+        "nvim": "nvim",
         "scripts": "scripts",
         "sonora": "sonora",
         "treefmt-nix": "treefmt-nix_2",

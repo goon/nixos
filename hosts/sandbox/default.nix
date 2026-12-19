@@ -15,7 +15,7 @@ _: {
     ../../modules/home/git.nix
     ../../modules/home/hyprland
     ../../modules/home/kitty.nix
-    ../../modules/home/nv.nix
+    ../../modules/home/nvim.nix
     ../../modules/home/ohmyposh.nix
     ../../modules/home/style.nix
     ../../modules/home/umbriel

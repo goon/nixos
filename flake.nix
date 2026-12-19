@@ -31,8 +31,8 @@
 
     walls.url = "github:goon/walls";
 
-    nv.url = "github:goon/nv";
-    nv.inputs.nixpkgs.follows = "nixpkgs";
+    nvim.url = "github:goon/nvim.cfg";
+    nvim.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -75,7 +75,7 @@
                 sharedModules = [
                   inputs.walls.homeManagerModules.default
                   inputs.nixcord.homeModules.nixcord
-                  inputs.nv.homeManagerModules.default
+                  inputs.nvim.homeManagerModules.default
                   inputs.sonora.homeManagerModules.default
                 ];
                 extraSpecialArgs = {
